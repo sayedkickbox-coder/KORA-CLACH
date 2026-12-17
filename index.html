@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KoraClash | كورة كلاش</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: rgba(16, 24, 42, 0.92);
+      --bg-panel: rgba(25, 37, 63, 0.85);
+      --accent: #00f5a0;
+      --accent-2: #00d9f5;
+      --gold: #ffd13b;
+      --danger: #ff3b5c;
+      --text: #f3f7ff;
+      --muted: #93a4c3;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0, 245, 160, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 15%, rgba(0, 217, 245, 0.14), transparent 40%),
+        linear-gradient(180deg, #060911 0%, #0d1526 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041018;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-weight: 900;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-group {
+      display: flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05111a;
+    }
+
+    .coin-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(255, 209, 59, 0.22), rgba(255, 166, 0, 0.14));
+      border: 1px solid rgba(255, 209, 59, 0.65);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051018;
+      box-shadow: 0 6px 20px rgba(0, 245, 160, 0.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    /* Card Containers */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Auth Screen */
+    .auth-wrap {
+      max-width: 440px;
+      margin: 24px auto;
+    }
+
+    .auth-title {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .auth-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(8, 13, 24, 0.85);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input-control:focus {
+      border-color: var(--accent-2);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .input-control {
+      padding-inline-end: 42px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      inset-inline-end: 8px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.05rem;
+      padding: 4px 6px;
+    }
+
+    .eye-btn:hover {
+      color: var(--text);
+    }
+
+    .auth-switch-link {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      background: transparent;
+      border: none;
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .auth-switch-link:hover {
+      text-decoration: underline;
+    }
+
+    .error-msg {
+      color: #ff6b81;
+      background: rgba(255, 59, 92, 0.14);
+      border: 1px solid rgba(255, 59, 92, 0.4);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    /* Lobby & Horizontal Customization */
+    .lobby-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .customizer-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .customizer-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-box {
+      background: radial-gradient(circle at 50% 25%, rgba(0, 245, 160, 0.18), rgba(10, 17, 32, 0.95) 75%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .preview-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05111a;
+      border-color: transparent;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+      min-height: 150px;
+    }
+
+    .option-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 217, 245, 0.5);
+    }
+
+    .option-card.selected {
+      background: rgba(0, 245, 160, 0.14);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .swatch-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .option-name {
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    /* Difficulty Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 15, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .diff-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .diff-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .diff-btn:hover {
+      border-color: var(--accent);
+      background: rgba(0, 245, 160, 0.12);
+    }
+
+    /* Game Arena */
+    .match-hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      background: rgba(9, 15, 28, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .team-score {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .team-score.opp {
+      justify-content: flex-end;
+    }
+
+    .score-pill {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    .timer-box {
+      text-align: center;
+      background: rgba(255, 209, 59, 0.14);
+      border: 1px solid rgba(255, 209, 59, 0.45);
+      color: var(--gold);
+      padding: 5px 14px;
+      border-radius: 11px;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: #0b192c;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .card-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(12, 18, 30, 0.92);
+      border: 1px solid var(--gold);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .mini-card-icon {
+      display: inline-block;
+      width: 13px;
+      height: 18px;
+      border-radius: 3px;
+    }
+
+    .emoji-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .emoji-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .emoji-btn:hover {
+      background: rgba(0, 217, 245, 0.18);
+      border-color: var(--accent-2);
+    }
+
+    .touch-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .move-group, .action-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pad-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pad-btn:active {
+      background: rgba(0, 245, 160, 0.25);
+      border-color: var(--accent);
+    }
+
+    .pad-btn.kick-btn {
+      background: linear-gradient(135deg, rgba(0, 245, 160, 0.25), rgba(0, 217, 245, 0.25));
+      border-color: var(--accent);
+      font-size: 0.85rem;
+      width: 72px;
+    }
+
+    /* Owner Dashboard */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">KC</span>
+        <span data-i18n="brandName">كورة كلاش</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="ar" onclick="setLanguage('ar')">عربي</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+          <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">Français</button>
+        </div>
+
+        <div id="hudCoins" class="coin-box hidden">
+          <span>🪙</span>
+          <span id="coinCount">50</span>
+          <span data-i18n="coinWord">كوين</span>
+        </div>
+
+        <div id="hudUser" class="user-chip hidden">
+          <span id="currentUserLabel"></span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="logout()" data-i18n="logout">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Unified Auth Screen -->
+    <section id="authScreen" class="card auth-wrap">
+      <h1 id="authTitle" class="auth-title" data-i18n="loginTitle">تسجيل الدخول</h1>
+      <p id="authSub" class="auth-sub" data-i18n="loginSub">ادخل بياناتك للانضمام إلى الملعب</p>
+
+      <div id="authError" class="error-msg hidden"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="loginIdentity" data-i18n="nameOrPhone">الاسم أو رقم الموبايل</label>
+          <input id="loginIdentity" type="text" class="input-control" required autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword" data-i18n="password">كلمة المرور</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" class="input-control" required autocomplete="current-password" />
+            <button type="button" class="eye-btn" onclick="togglePassword('loginPassword', this)" aria-label="Toggle password">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="enterArena">دخول إلى الساحة</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label class="form-label" for="regName" data-i18n="playerName">اسم اللاعب</label>
+          <input id="regName" type="text" class="input-control" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPhone" data-i18n="phoneNumber">رقم الموبايل</label>
+          <input id="regPhone" type="tel" class="input-control" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPassword" data-i18n="password">كلمة المرور</label>
+          <div class="password-wrap">
+            <input id="regPassword" type="password" class="input-control" required minlength="3" />
+            <button type="button" class="eye-btn" onclick="togglePassword('regPassword', this)" aria-label="Toggle password">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="createAccountBtn">إنشاء الحساب والبدء</button>
+      </form>
+
+      <button type="button" id="authSwitchBtn" class="auth-switch-link" onclick="toggleAuthMode()" data-i18n="noAccountPrompt">
+        أليس لديك حساب؟ يمكنك الآن إضافة حساب جديد
+      </button>
+    </section>
+
+    <!-- 2. Player Lobby & Customization -->
+    <section id="lobbyScreen" class="card hidden">
+      <div class="lobby-top">
+        <div>
+          <h2 style="margin: 0 0 4px;" data-i18n="lockerTitle">تجهيز اللاعب والكرة</h2>
+          <div style="color: var(--muted); font-size: 0.88rem;" data-i18n="lockerSub">اختر تبويباً لتخصيص مظهرك وكرتك قبل المباراة</div>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary" onclick="soundEnabled = !soundEnabled; updateSoundBtn();" id="soundToggleBtn"></button>
+          <button type="button" class="btn btn-primary" onclick="openDifficultyModal()" data-i18n="startCompetitive">ابدأ المباراة التنافسية</button>
+        </div>
+      </div>
+
+      <div class="customizer-layout">
+        <!-- Live Preview -->
+        <div class="preview-box">
+          <div class="preview-title" data-i18n="livePreview">معاينة مباشرة</div>
+          <canvas id="previewCanvas" width="240" height="220" style="width: 100%; max-width: 240px; height: auto; aspect-ratio: 240/220;"></canvas>
+        </div>
+
+        <!-- Horizontal Tabs + Options -->
+        <div>
+          <div class="tabs-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="ball" onclick="selectTab('ball')" data-i18n="tabBall">الكرة</button>
+            <button type="button" class="tab-btn" data-tab="face" onclick="selectTab('face')" data-i18n="tabFace">الوجه والبشرة</button>
+            <button type="button" class="tab-btn" data-tab="eyes" onclick="selectTab('eyes')" data-i18n="tabEyes">شكل العيون</button>
+            <button type="button" class="tab-btn" data-tab="kit" onclick="selectTab('kit')" data-i18n="tabKit">الطقم والملابس</button>
+            <button type="button" class="tab-btn" data-tab="glasses" onclick="selectTab('glasses')" data-i18n="tabGlasses">النظارات</button>
+            <button type="button" class="tab-btn" data-tab="badge" onclick="selectTab('badge')" data-i18n="tabBadge">الشارة</button>
+          </div>
+
+          <div id="optionsGrid" class="options-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Match Arena -->
+    <section id="gameScreen" class="card hidden">
+      <div class="match-hud">
+        <div class="team-score">
+          <span id="hudPlayerName"></span>
+          <span id="playerScore" class="score-pill">0</span>
+        </div>
+
+        <div class="timer-box">
+          <span id="matchTimer">60</span><span data-i18n="secShort">ث</span>
+        </div>
+
+        <div class="team-score opp">
+          <span id="aiScore" class="score-pill">0</span>
+          <span data-i18n="rivalName">الخصم</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="gameCanvas" width="960" height="540"></canvas>
+        <div id="refereeBanner" class="card-banner hidden">
+          <span id="refCardColor" class="mini-card-icon"></span>
+          <span id="refCardText"></span>
+        </div>
+      </div>
+
+      <!-- In-Match Emoji Reactions -->
+      <div class="emoji-bar">
+        <button type="button" class="emoji-btn" onclick="triggerEmoji('whoa')" data-i18n="emoWhoa">😱 يا للهول!</button>
+        <button type="button" class="emoji-btn" onclick="triggerEmoji('fire')" data-i18n="emoFire">🔥 نار</button>
+        <button type="button" class="emoji-btn" onclick="triggerEmoji('golazo')" data-i18n="emoGolazo">⚽ هدف عالمي!</button>
+        <button type="button" class="emoji-btn" onclick="triggerEmoji('lol')" data-i18n="emoLol">😂 كورة عجيبة</button>
+      </div>
+
+      <!-- Touch / On-Screen Controls -->
+      <div class="touch-controls">
+        <div class="move-group">
+          <button type="button" class="pad-btn" id="btnLeft">◀</button>
+          <button type="button" class="pad-btn" id="btnRight">▶</button>
+        </div>
+
+        <div class="action-group">
+          <button type="button" class="pad-btn" id="btnJump">▲</button>
+          <button type="button" class="pad-btn kick-btn" id="btnKick" data-i18n="kickBtn">شوت</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="abortToLobby()" data-i18n="backLobby">العودة للتجهيز</button>
+      </div>
+    </section>
+
+    <!-- 4. Owner Dashboard -->
+    <section id="ownerScreen" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 style="margin: 0 0 4px;" data-i18n="ownerTitle">لوحة الحسابات المسجلة</h2>
+          <div style="color: var(--muted); font-size: 0.88rem;">
+            <span data-i18n="totalAccounts">إجمالي الحسابات</span>: <strong id="ownerTotalCount">0</strong>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="logout()" data-i18n="logout">خروج</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colName">الاسم</th>
+              <th data-i18n="colPhone">رقم الموبايل</th>
+              <th data-i18n="colCoins">الكوين</th>
+              <th data-i18n="colMatches">المباريات</th>
+              <th data-i18n="colWins">الفوز</th>
+              <th data-i18n="colGoals">الأهداف</th>
+            </tr>
+          </thead>
+          <tbody id="ownerAccountsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Difficulty Modal -->
+  <div id="difficultyModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin: 0 0 6px;" data-i18n="chooseDifficulty">اختر مستوى الصعوبة</h3>
+      <p style="margin: 0; color: var(--muted); font-size: 0.86rem;" data-i18n="difficultyHint">حدد قوة الخصم قبل انطلاق صافرة البداية</p>
+
+      <div class="diff-list">
+        <button type="button" class="diff-btn" onclick="startMatch('easy')">
+          <span data-i18n="diffEasy">سهل</span>
+          <span>⭐</span>
+        </button>
+        <button type="button" class="diff-btn" onclick="startMatch('medium')">
+          <span data-i18n="diffMedium">متوسط</span>
+          <span>⭐⭐</span>
+        </button>
+        <button type="button" class="diff-btn" onclick="startMatch('hard')">
+          <span data-i18n="diffHard">صعب</span>
+          <span>⭐⭐⭐</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closeDifficultyModal()" data-i18n="cancel">إلغاء</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "koraclash_accounts_v1";
+    const LANG_KEY = "koraclash_lang_v1";
+    const OWNER_USER = "ibrahim";
+    const OWNER_PASS = "2013128";
+
+    const I18N = {
+      ar: {
+        brandName: "كورة كلاش",
+        coinWord: "كوين",
+        logout: "خروج",
+        loginTitle: "تسجيل الدخول",
+        loginSub: "ادخل بياناتك للانضمام إلى الملعب",
+        registerTitle: "إضافة حساب جديد",
+        registerSub: "أنشئ حسابك واحفظ تقدمك والكوين الخاص بك",
+        nameOrPhone: "الاسم أو رقم الموبايل",
+        password: "كلمة المرور",
+        enterArena: "دخول إلى الساحة",
+        playerName: "اسم اللاعب",
+        phoneNumber: "رقم الموبايل",
+        createAccountBtn: "إنشاء الحساب والبدء",
+        noAccountPrompt: "أليس لديك حساب؟ يمكنك الآن إضافة حساب جديد",
+        haveAccountPrompt: "لديك حساب بالفعل؟ تسجيل الدخول",
+        invalidLogin: "الاسم أو رقم الموبايل أو كلمة المرور غير صحيحة",
+        duplicateAccount: "هذا الاسم أو رقم الموبايل مسجل من قبل",
+        lockerTitle: "تجهيز اللاعب والكرة",
+        lockerSub: "اختر تبويباً لتخصيص مظهرك وكرتك قبل المباراة",
+        startCompetitive: "ابدأ المباراة التنافسية",
+        livePreview: "معاينة مباشرة",
+        tabBall: "الكرة",
+        tabFace: "الوجه والبشرة",
+        tabEyes: "شكل العيون",
+        tabKit: "الطقم والملابس",
+        tabGlasses: "النظارات",
+        tabBadge: "الشارة",
+        secShort: "ث",
+        rivalName: "الخصم",
+        kickBtn: "شوت",
+        backLobby: "العودة للتجهيز",
+        chooseDifficulty: "اختر مستوى الصعوبة",
+        difficultyHint: "حدد قوة الخصم قبل انطلاق صافرة البداية",
+        diffEasy: "سهل",
+        diffMedium: "متوسط",
+        diffHard: "صعب",
+        cancel: "إلغاء",
+        ownerTitle: "لوحة الحسابات المسجلة",
+        totalAccounts: "إجمالي الحسابات",
+        colName: "الاسم",
+        colPhone: "رقم الموبايل",
+        colCoins: "الكوين",
+        colMatches: "المباريات",
+        colWins: "الفوز",
+        colGoals: "الأهداف",
+        soundOn: "🔊 الصوت: يعمل",
+        soundOff: "🔇 الصوت: مكتوم",
+        yellowCardMsg: "صافرة الحكم! كارت أصفر لتدخل قوي",
+        redCardMsg: "قرار الحكم! كارت أحمر — إيقاف مؤقت",
+        emoWhoa: "😱 يا للهول!",
+        emoFire: "🔥 نار",
+        emoGolazo: "⚽ هدف عالمي!",
+        emoLol: "😂 كورة عجيبة",
+        winBanner: "فوز رائع! +25 كوين",
+        drawBanner: "تعادل مثير! +10 كوين",
+        loseBanner: "هزيمة هذه المرة! +5 كوين",
+        playAgain: "العب مرة أخرى"
+      },
+      en: {
+        brandName: "KoraClash",
+        coinWord: "Coins",
+        logout: "Logout",
+        loginTitle: "Login",
+        loginSub: "Enter your credentials to join the pitch",
+        registerTitle: "Add New Account",
+        registerSub: "Create an account to save your coins and stats",
+        nameOrPhone: "Name or Phone Number",
+        password: "Password",
+        enterArena: "Enter the Arena",
+        playerName: "Player Name",
+        phoneNumber: "Phone Number",
+        createAccountBtn: "Create Account & Play",
+        noAccountPrompt: "Don't have an account? Add a new account now",
+        haveAccountPrompt: "Already have an account? Login",
+        invalidLogin: "Invalid name, phone number, or password",
+        duplicateAccount: "This name or phone number is already registered",
+        lockerTitle: "Player & Ball Locker",
+        lockerSub: "Select a tab to customize your look and ball before match",
+        startCompetitive: "Start Competitive Match",
+        livePreview: "Live Preview",
+        tabBall: "Ball",
+        tabFace: "Face & Skin",
+        tabEyes: "Eyes Style",
+        tabKit: "Kit & Outfit",
+        tabGlasses: "Glasses",
+        tabBadge: "Badge",
+        secShort: "s",
+        rivalName: "Rival",
+        kickBtn: "KICK",
+        backLobby: "Back to Locker",
+        chooseDifficulty: "Choose Difficulty",
+        difficultyHint: "Pick opponent strength before kickoff",
+        diffEasy: "Easy",
+        diffMedium: "Medium",
+        diffHard: "Hard",
+        cancel: "Cancel",
+        ownerTitle: "Registered Accounts Dashboard",
+        totalAccounts: "Total Accounts",
+        colName: "Name",
+        colPhone: "Phone",
+        colCoins: "Coins",
+        colMatches: "Matches",
+        colWins: "Wins",
+        colGoals: "Goals",
+        soundOn: "🔊 Sound: ON",
+        soundOff: "🔇 Sound: OFF",
+        yellowCardMsg: "Referee whistle! Yellow card for tough tackle",
+        redCardMsg: "Referee call! Red card — brief cooldown",
+        emoWhoa: "😱 Whoa!",
+        emoFire: "🔥 Fire",
+        emoGolazo: "⚽ Golazo!",
+        emoLol: "😂 Wild play",
+        winBanner: "Victory! +25 Coins",
+        drawBanner: "Draw! +10 Coins",
+        loseBanner: "Defeat! +5 Coins",
+        playAgain: "Play Again"
+      },
+      fr: {
+        brandName: "KoraClash",
+        coinWord: "Pièces",
+        logout: "Déconnexion",
+        loginTitle: "Connexion",
+        loginSub: "Entrez vos identifiants pour entrer sur le terrain",
+        registerTitle: "Ajouter un nouveau compte",
+        registerSub: "Créez un compte pour sauvegarder vos pièces et stats",
+        nameOrPhone: "Nom ou numéro de téléphone",
+        password: "Mot de passe",
+        enterArena: "Entrer dans l'arène",
+        playerName: "Nom du joueur",
+        phoneNumber: "Numéro de téléphone",
+        createAccountBtn: "Créer le compte et jouer",
+        noAccountPrompt: "Pas de compte ? Ajoutez un nouveau compte maintenant",
+        haveAccountPrompt: "Déjà un compte ? Connexion",
+        invalidLogin: "Nom, numéro ou mot de passe incorrect",
+        duplicateAccount: "Ce nom ou numéro est déjà enregistré",
+        lockerTitle: "Vestiaire Joueur & Ballon",
+        lockerSub: "Choisissez un onglet pour personnaliser votre style et ballon",
+        startCompetitive: "Lancer le match compétitif",
+        livePreview: "Aperçu en direct",
+        tabBall: "Ballon",
+        tabFace: "Visage & Peau",
+        tabEyes: "Style des yeux",
+        tabKit: "Tenue & Maillot",
+        tabGlasses: "Lunettes",
+        tabBadge: "Badge",
+        secShort: "s",
+        rivalName: "Adversaire",
+        kickBtn: "TIR",
+        backLobby: "Retour au vestiaire",
+        chooseDifficulty: "Choisir la difficulté",
+        difficultyHint: "Sélectionnez le niveau de l'adversaire avant le coup d'envoi",
+        diffEasy: "Facile",
+        diffMedium: "Moyen",
+        diffHard: "Difficile",
+        cancel: "Annuler",
+        ownerTitle: "Tableau des comptes inscrits",
+        totalAccounts: "Total des comptes",
+        colName: "Nom",
+        colPhone: "Téléphone",
+        colCoins: "Pièces",
+        colMatches: "Matchs",
+        colWins: "Victoires",
+        colGoals: "Buts",
+        soundOn: "🔊 Son : Activé",
+        soundOff: "🔇 Son : Coupé",
+        yellowCardMsg: "Sifflet de l'arbitre ! Carton jaune",
+        redCardMsg: "Décision de l'arbitre ! Carton rouge — pause courte",
+        emoWhoa: "😱 Incroyable !",
+        emoFire: "🔥 En feu",
+        emoGolazo: "⚽ Lucarne !",
+        emoLol: "😂 Trop drôle",
+        winBanner: "Victoire ! +25 Pièces",
+        drawBanner: "Match nul ! +10 Pièces",
+        loseBanner: "Défaite ! +5 Pièces",
+        playAgain: "Rejouer"
+      }
+    };
+
+    const CATALOG = {
+      ball: [
+        { id: "classic", name: { ar: "كلاسيك", en: "Classic", fr: "Classique" }, colors: ["#ffffff", "#1d2939"] },
+        { id: "gold", name: { ar: "ذهبية", en: "Golden", fr: "Doré" }, colors: ["#ffd13b", "#b45309"] },
+        { id: "neon", name: { ar: "نيون", en: "Neon", fr: "Néon" }, colors: ["#00f5a0", "#00d9f5"] },
+        { id: "fire", name: { ar: "نارية", en: "Inferno", fr: "Infernal" }, colors: ["#ff512f", "#dd2476"] },
+        { id: "ice", name: { ar: "جليدية", en: "Frost", fr: "Givre" }, colors: ["#a5f3fc", "#0284c7"] },
+        { id: "royal", name: { ar: "ملكية", en: "Royal", fr: "Royal" }, colors: ["#a855f7", "#3b0764"] },
+        { id: "emerald", name: { ar: "زمردية", en: "Emerald", fr: "Émeraude" }, colors: ["#10b981", "#064e3b"] },
+        { id: "galaxy", name: { ar: "مجرة", en: "Galaxy", fr: "Galaxie" }, colors: ["#f472b6", "#1e1b4b"] }
+      ],
+      face: [
+        { id: "f1", name: { ar: "قمحي هادئ", en: "Warm Tan", fr: "Hâlé" }, skin: "#e0ac69", hair: "#2b1d14" },
+        { id: "f2", name: { ar: "فاتح عصري", en: "Fair Modern", fr: "Clair" }, skin: "#f5cba7", hair: "#4a2e1b" },
+        { id: "f3", name: { ar: "أسمر رياضي", en: "Athletic Bronze", fr: "Bronze" }, skin: "#8d5524", hair: "#141414" },
+        { id: "f4", name: { ar: "أنيق أشقر", en: "Blonde Pro", fr: "Blond" }, skin: "#f7dcbe", hair: "#eab308" },
+        { id: "f5", name: { ar: "نجم قرمزي", en: "Crimson Star", fr: "Cramoisi" }, skin: "#e5b89b", hair: "#e11d48" },
+        { id: "f6", name: { ar: "سيبر أزرق", en: "Cyber Blue", fr: "Cyber Bleu" }, skin: "#d9b393", hair: "#0ea5e9" }
+      ],
+      eyes: [
+        { id: "normal", name: { ar: "تركيز", en: "Focused", fr: "Concentré" }, symbol: "👀" },
+        { id: "sharp", name: { ar: "حادة", en: "Sharp", fr: "Vif" }, symbol: "😤" },
+        { id: "happy", name: { ar: "مبتسمة", en: "Cheerful", fr: "Joyeux" }, symbol: "😄" },
+        { id: "cyber", name: { ar: "نيون", en: "Neon Eyes", fr: "Yeux Néon" }, symbol: "⚡" }
+      ],
+      kit: [
+        { id: "red", name: { ar: "أحمر ناري", en: "Crimson Red", fr: "Rouge Vif" }, main: "#dc2626", trim: "#ffffff" },
+        { id: "green", name: { ar: "أخضر ملعب", en: "Pitch Green", fr: "Vert Terrain" }, main: "#16a34a", trim: "#fef08a" },
+        { id: "yellow", name: { ar: "أصفر ذهبي", en: "Solar Yellow", fr: "Jaune Or" }, main: "#eab308", trim: "#111827" },
+        { id: "madrid", name: { ar: "طقم ملكي أبيض", en: "Royal White Kit", fr: "Tenue Royale" }, main: "#f8fafc", trim: "#c6a15b" },
+        { id: "barca", name: { ar: "طقم كتالوني", en: "Blaugrana Kit", fr: "Tenue Blaugrana" }, main: "#7f1d1d", trim: "#1d4ed8" },
+        { id: "ahly", name: { ar: "طقم القلعة", en: "Red Castle Kit", fr: "Tenue Rouge & Or" }, main: "#b91c1c", trim: "#facc15" }
+      ],
+      glasses: [
+        { id: "none", name: { ar: "بدون نظارة", en: "No Glasses", fr: "Sans lunettes" }, symbol: "✖" },
+        { id: "sun", name: { ar: "شمسية", en: "Sunglasses", fr: "Solaires" }, symbol: "🕶️" },
+        { id: "sport", name: { ar: "رياضية", en: "Sport Visor", fr: "Visière Sport" }, symbol: "🥽" },
+        { id: "neon", name: { ar: "نيون ليلية", en: "Neon Shades", fr: "Néon" }, symbol: "👓" }
+      ],
+      badge: [
+        { id: "none", name: { ar: "بدون شارة", en: "No Badge", fr: "Sans badge" }, symbol: "—" },
+        { id: "star", name: { ar: "نجمة ذهبية", en: "Gold Star", fr: "Étoile d'Or" }, symbol: "⭐" },
+        { id: "crown", name: { ar: "تاج القمة", en: "Top Crown", fr: "Couronne" }, symbol: "👑" },
+        { id: "bolt", name: { ar: "صاعقة السرعة", en: "Speed Bolt", fr: "Éclair" }, symbol: "⚡" }
+      ]
+    };
+
+    let currentLang = localStorage.getItem(LANG_KEY) || "ar";
+    let isRegisterMode = false;
+    let currentUser = null;
+    let isOwnerMode = false;
+    let activeTab = "ball";
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // Game runtime state
+    let matchActive = false;
+    let matchFinished = false;
+    let matchResultBanner = "";
+    let matchSeconds = 60;
+    let timerInterval = null;
+    let animFrameId = null;
+    let difficulty = "medium";
+
+    const keys = { left: false, right: false, jump: false, kick: false };
+    let playerEntity, aiEntity, ballEntity, refEntity;
+    let activeEmoji = null;
+    let cardBannerTimeout = null;
+
+    function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function updateSoundBtn() {
+      const btn = document.getElementById("soundToggleBtn");
+      if (!btn) return;
+      btn.textContent = soundEnabled ? I18N[currentLang].soundOn : I18N[currentLang].soundOff;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+
+      updateAuthTexts();
+      updateSoundBtn();
+      renderOptions();
+      drawPreview();
+      if (isOwnerMode) renderOwnerTable();
+    }
+
+    function getAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveAccounts(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function saveCurrentUser() {
+      if (!currentUser || isOwnerMode) return;
+      const list = getAccounts();
+      const idx = list.findIndex((u) => u.id === currentUser.id);
+      if (idx !== -1) {
+        list[idx] = currentUser;
+        saveAccounts(list);
+      }
+      document.getElementById("coinCount").textContent = currentUser.coins;
+    }
+
+    function togglePassword(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isPass = inp.type === "password";
+      inp.type = isPass ? "text" : "password";
+      btn.textContent = isPass ? "🙈" : "👁️";
+    }
+
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      document.getElementById("authError").classList.add("hidden");
+      document.getElementById("loginForm").classList.toggle("hidden", isRegisterMode);
+      document.getElementById("registerForm").classList.toggle("hidden", !isRegisterMode);
+      updateAuthTexts();
+    }
+
+    function updateAuthTexts() {
+      const t = I18N[currentLang];
+      document.getElementById("authTitle").textContent = isRegisterMode ? t.registerTitle : t.loginTitle;
+      document.getElementById("authSub").textContent = isRegisterMode ? t.registerSub : t.loginSub;
+      document.getElementById("authSwitchBtn").textContent = isRegisterMode ? t.haveAccountPrompt : t.noAccountPrompt;
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById("authError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const identityRaw = document.getElementById("loginIdentity").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      if (identityRaw === OWNER_USER && password === OWNER_PASS) {
+        isOwnerMode = true;
+        currentUser = { name: OWNER_USER };
+        document.getElementById("authError").classList.add("hidden");
+        showScreen("ownerScreen");
+        document.getElementById("hudCoins").classList.add("hidden");
+        document.getElementById("hudUser").classList.remove("hidden");
+        document.getElementById("currentUserLabel").textContent = OWNER_USER;
+        renderOwnerTable();
+        return;
+      }
+
+      const idLower = identityRaw.toLowerCase();
+      const found = getAccounts().find(
+        (u) => (u.name.toLowerCase() === idLower || u.phone === identityRaw) && u.password === password
+      );
+
+      if (!found) {
+        showAuthError(I18N[currentLang].invalidLogin);
+        return;
+      }
+
+      loginAsPlayer(found);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      if (!name || !phone || !password) return;
+
+      const list = getAccounts();
+      const exists = list.some(
+        (u) => u.name.toLowerCase() === name.toLowerCase() || u.phone === phone
+      );
+      if (exists) {
+        showAuthError(I18N[currentLang].duplicateAccount);
+        return;
+      }
+
+      const newUser = {
+        id: "u_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        phone,
+        password,
+        coins: 50,
+        stats: { matches: 0, wins: 0, goals: 0 },
+        customization: {
+          ball: "classic",
+          face: "f1",
+          eyes: "normal",
+          kit: "red",
+          glasses: "none",
+          badge: "none"
+        }
+      };
+
+      list.push(newUser);
+      saveAccounts(list);
+      loginAsPlayer(newUser);
+    }
+
+    function loginAsPlayer(user) {
+      isOwnerMode = false;
+      currentUser = user;
+      document.getElementById("authError").classList.add("hidden");
+      document.getElementById("hudCoins").classList.remove("hidden");
+      document.getElementById("hudUser").classList.remove("hidden");
+      document.getElementById("coinCount").textContent = user.coins;
+      document.getElementById("currentUserLabel").textContent = user.name;
+      showScreen("lobbyScreen");
+      renderOptions();
+      drawPreview();
+    }
+
+    function logout() {
+      stopMatchLoop();
+      currentUser = null;
+      isOwnerMode = false;
+      document.getElementById("loginForm").reset();
+      document.getElementById("registerForm").reset();
+      document.getElementById("hudCoins").classList.add("hidden");
+      document.getElementById("hudUser").classList.add("hidden");
+      showScreen("authScreen");
+    }
+
+    function showScreen(id) {
+      ["authScreen", "lobbyScreen", "gameScreen", "ownerScreen"].forEach((s) => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
+
+    function renderOwnerTable() {
+      const list = getAccounts();
+      document.getElementById("ownerTotalCount").textContent = list.length;
+      const tbody = document.getElementById("ownerAccountsBody");
+      tbody.innerHTML = list
+        .map(
+          (u) => `
+          <tr>
+            <td>${escapeHtml(u.name)}</td>
+            <td>${escapeHtml(u.phone)}</td>
+            <td>${u.coins}</td>
+            <td>${u.stats?.matches ?? 0}</td>
+            <td>${u.stats?.wins ?? 0}</td>
+            <td>${u.stats?.goals ?? 0}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    // Tabs & Options
+    function selectTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      renderOptions();
+    }
+
+    function renderOptions() {
+      if (!currentUser || !currentUser.customization) return;
+      const grid = document.getElementById("optionsGrid");
+      const items = CATALOG[activeTab] || [];
+      const selectedVal = currentUser.customization[activeTab];
+
+      grid.innerHTML = items
+        .map((item) => {
+          const isSel = item.id === selectedVal;
+          let visualHtml = "";
+          if (item.colors) {
+            visualHtml = `<div class="swatch-row"><span class="swatch" style="background:${item.colors[0]}"></span><span class="swatch" style="background:${item.colors[1]}"></span></div>`;
+          } else if (item.skin) {
+            visualHtml = `<div class="swatch-row"><span class="swatch" style="background:${item.skin}"></span><span class="swatch" style="background:${item.hair}"></span></div>`;
+          } else if (item.main) {
+            visualHtml = `<div class="swatch-row"><span class="swatch" style="background:${item.main}"></span><span class="swatch" style="background:${item.trim}"></span></div>`;
+          } else if (item.symbol) {
+            visualHtml = `<div style="font-size:1.35rem;margin-bottom:4px;">${item.symbol}</div>`;
+          }
+          return `
+            <button type="button" class="option-card ${isSel ? "selected" : ""}" onclick="chooseOption('${activeTab}', '${item.id}')">
+              ${visualHtml}
+              <div class="option-name">${item.name[currentLang] || item.name.en}</div>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function chooseOption(tab, id) {
+      if (!currentUser) return;
+      currentUser.customization[tab] = id;
+      saveCurrentUser();
+      playTone(620, 0.08, "triangle", 0.06);
+      renderOptions();
+      drawPreview();
+    }
+
+    // Character & Ball Drawing Helpers
+    function getItemById(cat, id) {
+      const arr = CATALOG[cat] || [];
+      return arr.find((x) => x.id === id) || arr[0];
+    }
+
+    function drawBallShape(ctx, x, y, r, ballId, angle = 0) {
+      const ball = getItemById("ball", ballId);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+
+      const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+      grad.addColorStop(0, ball.colors[0]);
+      grad.addColorStop(1, ball.colors[1]);
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      ctx.stroke();
+
+      // Pentagon / pattern detail
+      ctx.fillStyle = ball.colors[1];
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
+        const px = Math.cos(a) * (r * 0.38);
+        const py = Math.sin(a) * (r * 0.38);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawPlayerCharacter(ctx, x, y, r, cust, facing = 1, stunTimer = 0) {
+      const face = getItemById("face", cust.face);
+      const kit = getItemById("kit", cust.kit);
+
+      ctx.save();
+      ctx.translate(x, y);
+      if (stunTimer > 0) ctx.globalAlpha = 0.65;
+
+      // Kit shoulders / body base
+      ctx.fillStyle = kit.main;
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.72, r * 0.52, r * 1.44, r * 0.55, 8);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = kit.trim;
+      ctx.stroke();
+
+      // Head circle
+      ctx.fillStyle = face.skin;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#0f172a";
+      ctx.stroke();
+
+      // Hair cap
+      ctx.fillStyle = face.hair;
+      ctx.beginPath();
+      ctx.arc(0, -r * 0.22, r * 0.98, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.fill();
+
+      // Eyes
+      const eyeOffsetX = facing * (r * 0.26);
+      const eyeY = -r * 0.04;
+      [-1, 1].forEach((side) => {
+        const ex = side * (r * 0.34) + eyeOffsetX * 0.35;
+        ctx.fillStyle = cust.eyes === "cyber" ? "#00f5a0" : "#ffffff";
+        ctx.beginPath();
+        ctx.ellipse(ex, eyeY, r * 0.18, cust.eyes === "sharp" ? r * 0.11 : r * 0.17, side * -0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (cust.eyes !== "happy") {
+          ctx.fillStyle = cust.eyes === "cyber" ? "#042f2e" : "#0f172a";
+          ctx.beginPath();
+          ctx.arc(ex + facing * 2, eyeY, r * 0.08, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Glasses
+      if (cust.glasses && cust.glasses !== "none") {
+        ctx.lineWidth = 2.5;
+        if (cust.glasses === "sun") {
+          ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+          ctx.strokeStyle = "#ffd13b";
+          ctx.fillRect(-r * 0.65, eyeY - r * 0.18, r * 0.56, r * 0.34);
+          ctx.fillRect(r * 0.09, eyeY - r * 0.18, r * 0.56, r * 0.34);
+          ctx.strokeRect(-r * 0.65, eyeY - r * 0.18, r * 0.56, r * 0.34);
+          ctx.strokeRect(r * 0.09, eyeY - r * 0.18, r * 0.56, r * 0.34);
+        } else if (cust.glasses === "sport") {
+          ctx.fillStyle = "rgba(0, 217, 245, 0.35)";
+          ctx.strokeStyle = "#00d9f5";
+          ctx.beginPath();
+          ctx.roundRect(-r * 0.72, eyeY - r * 0.18, r * 1.44, r * 0.34, 6);
+          ctx.fill();
+          ctx.stroke();
+        } else if (cust.glasses === "neon") {
+          ctx.strokeStyle = "#ff3b5c";
+          ctx.strokeRect(-r * 0.64, eyeY - r * 0.16, r * 0.52, r * 0.3);
+          ctx.strokeRect(r * 0.12, eyeY - r * 0.16, r * 0.52, r * 0.3);
+        }
+      }
+
+      // Badge above head
+      if (cust.badge && cust.badge !== "none") {
+        const bItem = getItemById("badge", cust.badge);
+        ctx.font = `${Math.round(r * 0.58)}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText(bItem.symbol, 0, -r * 1.18);
+      }
+
+      ctx.restore();
+    }
+
+    function drawPreview() {
+      const canvas = document.getElementById("previewCanvas");
+      if (!canvas || !currentUser) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Mini pitch floor
+      ctx.fillStyle = "#14532d";
+      ctx.fillRect(0, 178, canvas.width, 42);
+      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.fillRect(0, 178, canvas.width, 3);
+
+      drawPlayerCharacter(ctx, 98, 124, 38, currentUser.customization, 1, 0);
+      drawBallShape(ctx, 182, 158, 20, currentUser.customization.ball, 0);
+    }
+
+    // Difficulty & Match
+    function openDifficultyModal() {
+      document.getElementById("difficultyModal").classList.remove("hidden");
+    }
+
+    function closeDifficultyModal() {
+      document.getElementById("difficultyModal").classList.add("hidden");
+    }
+
+    function startMatch(level) {
+      difficulty = level;
+      closeDifficultyModal();
+      showScreen("gameScreen");
+
+      document.getElementById("hudPlayerName").textContent = currentUser.name;
+      matchSeconds = 60;
+      matchFinished = false;
+      matchResultBanner = "";
+      activeEmoji = null;
+      document.getElementById("refereeBanner").classList.add("hidden");
+
+      const W = 960;
+      const H = 540;
+      const groundY = H - 72;
+
+      playerEntity = {
+        x: 240,
+        y: groundY - 34,
+        vx: 0,
+        vy: 0,
+        r: 34,
+        facing: 1,
+        score: 0,
+        fouls: 0,
+        stun: 0
+      };
+
+      aiEntity = {
+        x: W - 240,
+        y: groundY - 34,
+        vx: 0,
+        vy: 0,
+        r: 34,
+        facing: -1,
+        score: 0,
+        fouls: 0,
+        stun: 0
+      };
+
+      ballEntity = {
+        x: W / 2,
+        y: groundY - 120,
+        vx: 0,
+        vy: -2,
+        r: 20,
+        angle: 0
+      };
+
+      refEntity = {
+        x: W / 2,
+        y: 155,
+        dir: 1,
+        cooldown: 0
+      };
+
+      document.getElementById("playerScore").textContent = "0";
+      document.getElementById("aiScore").textContent = "0";
+      document.getElementById("matchTimer").textContent = String(matchSeconds);
+
+      matchActive = true;
+      playTone(520, 0.18, "triangle", 0.08);
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!matchActive || matchFinished) return;
+        matchSeconds -= 1;
+        document.getElementById("matchTimer").textContent = String(Math.max(0, matchSeconds));
+        if (matchSeconds <= 0) {
+          finishMatch();
+        }
+      }, 1000);
+
+      stopMatchLoop();
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function stopMatchLoop() {
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+      clearInterval(timerInterval);
+    }
+
+    function abortToLobby() {
+      matchActive = false;
+      stopMatchLoop();
+      showScreen("lobbyScreen");
+      drawPreview();
+    }
+
+    function triggerEmoji(type) {
+      if (!matchActive || matchFinished) return;
+      const map = {
+        whoa: I18N[currentLang].emoWhoa,
+        fire: I18N[currentLang].emoFire,
+        golazo: I18N[currentLang].emoGolazo,
+        lol: I18N[currentLang].emoLol
+      };
+      activeEmoji = {
+        text: map[type] || "🔥",
+        expiresAt: performance.now() + 1800
+      };
+      playTone(740, 0.09, "sine", 0.06);
+    }
+
+    function showRefereeCard(isRed) {
+      const banner = document.getElementById("refereeBanner");
+      const colorBox = document.getElementById("refCardColor");
+      const textBox = document.getElementById("refCardText");
+      colorBox.style.background = isRed ? "#ff3b5c" : "#ffd13b";
+      textBox.textContent = isRed ? I18N[currentLang].redCardMsg : I18N[currentLang].yellowCardMsg;
+      banner.classList.remove("hidden");
+      playTone(isRed ? 240 : 440, 0.25, "sawtooth", 0.08);
+
+      clearTimeout(cardBannerTimeout);
+      cardBannerTimeout = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 2200);
+    }
+
+    function resetPositionsAfterGoal(scorerSide) {
+      const W = 960;
+      const H = 540;
+      const groundY = H - 72;
+      playerEntity.x = 240;
+      playerEntity.y = groundY - playerEntity.r;
+      playerEntity.vx = 0;
+      playerEntity.vy = 0;
+
+      aiEntity.x = W - 240;
+      aiEntity.y = groundY - aiEntity.r;
+      aiEntity.vx = 0;
+      aiEntity.vy = 0;
+
+      ballEntity.x = W / 2;
+      ballEntity.y = groundY - 140;
+      ballEntity.vx = scorerSide === "player" ? 4 : -4;
+      ballEntity.vy = -4;
+    }
+
+    function finishMatch() {
+      matchActive = false;
+      matchFinished = true;
+      stopMatchLoop();
+
+      let reward = 5;
+      let banner = I18N[currentLang].loseBanner;
+      let won = false;
+
+      if (playerEntity.score > aiEntity.score) {
+        reward = 25;
+        banner = I18N[currentLang].winBanner;
+        won = true;
+      } else if (playerEntity.score === aiEntity.score) {
+        reward = 10;
+        banner = I18N[currentLang].drawBanner;
+      }
+
+      matchResultBanner = banner;
+      currentUser.coins = (currentUser.coins || 0) + reward;
+      currentUser.stats.matches = (currentUser.stats.matches || 0) + 1;
+      currentUser.stats.goals = (currentUser.stats.goals || 0) + playerEntity.score;
+      if (won) currentUser.stats.wins = (currentUser.stats.wins || 0) + 1;
+      saveCurrentUser();
+
+      // Render final end-of-match overlay once
+      renderScene();
+    }
+
+    function gameLoop() {
+      if (!matchActive && !matchFinished) return;
+      if (matchActive) {
+        updatePhysics();
+      }
+      renderScene();
+      if (matchActive) {
+        animFrameId = requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function updatePhysics() {
+      const W = 960;
+      const H = 540;
+      const groundY = H - 72;
+      const goalTopY = groundY - 145;
+      const goalDepth = 76;
+      const gravity = 0.62;
+
+      // Referee patrol
+      refEntity.x += refEntity.dir * 1.1;
+      if (refEntity.x > W * 0.65 || refEntity.x < W * 0.35) refEntity.dir *= -1;
+      if (refEntity.cooldown > 0) refEntity.cooldown -= 1 / 60;
+
+      // Player movement
+      if (playerEntity.stun > 0) {
+        playerEntity.stun -= 1 / 60;
+        playerEntity.vx *= 0.85;
+      } else {
+        const moveSpeed = 6.2;
+        if (keys.left) {
+          playerEntity.vx = -moveSpeed;
+          playerEntity.facing = -1;
+        } else if (keys.right) {
+          playerEntity.vx = moveSpeed;
+          playerEntity.facing = 1;
+        } else {
+          playerEntity.vx *= 0.78;
+        }
+
+        if (keys.jump && playerEntity.y >= groundY - playerEntity.r - 1) {
+          playerEntity.vy = -13.2;
+          playTone(360, 0.1, "sine", 0.06);
+        }
+      }
+
+      // AI tuning by difficulty
+      const aiConfig = {
+        easy: { speed: 3.1, jumpProb: 0.012, kickRange: 64 },
+        medium: { speed: 4.7, jumpProb: 0.025, kickRange: 76 },
+        hard: { speed: 6.1, jumpProb: 0.042, kickRange: 92 }
+      }[difficulty] || { speed: 4.7, jumpProb: 0.025, kickRange: 76 };
+
+      if (aiEntity.stun > 0) {
+        aiEntity.stun -= 1 / 60;
+        aiEntity.vx *= 0.85;
+      } else {
+        const targetX = ballEntity.x > W * 0.55 ? ballEntity.x + 22 : W - 190;
+        const dx = targetX - aiEntity.x;
+        if (Math.abs(dx) > 10) {
+          aiEntity.vx = Math.sign(dx) * Math.min(aiConfig.speed, Math.abs(dx) * 0.14);
+          aiEntity.facing = ballEntity.x < aiEntity.x ? -1 : 1;
+        } else {
+          aiEntity.vx *= 0.78;
+        }
+
+        if (
+          aiEntity.y >= groundY - aiEntity.r - 1 &&
+          ballEntity.y < groundY - 95 &&
+          Math.abs(ballEntity.x - aiEntity.x) < 120 &&
+          Math.random() < aiConfig.jumpProb
+        ) {
+          aiEntity.vy = -12.8;
+        }
+      }
+
+      // Apply gravity & bounds for players
+      [playerEntity, aiEntity].forEach((ent) => {
+        ent.vy += gravity;
+        ent.x += ent.vx;
+        ent.y += ent.vy;
+
+        if (ent.x < ent.r + 12) ent.x = ent.r + 12;
+        if (ent.x > W - ent.r - 12) ent.x = W - ent.r - 12;
+        if (ent.y > groundY - ent.r) {
+          ent.y = groundY - ent.r;
+          ent.vy = 0;
+        }
+      });
+
+      // Player-AI collision & foul check
+      const pdx = aiEntity.x - playerEntity.x;
+      const pdy = aiEntity.y - playerEntity.y;
+      const pDist = Math.hypot(pdx, pdy);
+      const minPDist = playerEntity.r + aiEntity.r;
+      if (pDist > 0 && pDist < minPDist) {
+        const nx = pdx / pDist;
+        const ny = pdy / pDist;
+        const overlap = minPDist - pDist;
+        playerEntity.x -= nx * overlap * 0.5;
+        aiEntity.x += nx * overlap * 0.5;
+
+        const impactSpeed = Math.hypot(playerEntity.vx - aiEntity.vx, playerEntity.vy - aiEntity.vy);
+        if (impactSpeed > 11.5 && refEntity.cooldown <= 0 && keys.kick) {
+          playerEntity.fouls += 1;
+          refEntity.cooldown = 3.2;
+          const isRed = playerEntity.fouls >= 2;
+          showRefereeCard(isRed);
+          if (isRed) {
+            playerEntity.stun = 2.0;
+            playerEntity.fouls = 0;
+          }
+        }
+      }
+
+      // Ball physics
+      ballEntity.vy += gravity * 0.78;
+      ballEntity.vx *= 0.992;
+      ballEntity.x += ballEntity.vx;
+      ballEntity.y += ballEntity.vy;
+      ballEntity.angle += ballEntity.vx * 0.035;
+
+      // Ceiling & walls
+      if (ballEntity.y < ballEntity.r + 36) {
+        ballEntity.y = ballEntity.r + 36;
+        ballEntity.vy = Math.abs(ballEntity.vy) * 0.72;
+      }
+      if (ballEntity.x < ballEntity.r + 12) {
+        ballEntity.x = ballEntity.r + 12;
+        ballEntity.vx = Math.abs(ballEntity.vx) * 0.78;
+      }
+      if (ballEntity.x > W - ballEntity.r - 12) {
+        ballEntity.x = W - ballEntity.r - 12;
+        ballEntity.vx = -Math.abs(ballEntity.vx) * 0.78;
+      }
+
+      // Goal detection (Left goal = AI scores, Right goal = Player scores)
+      if (ballEntity.y > goalTopY + ballEntity.r * 0.5) {
+        if (ballEntity.x < goalDepth + ballEntity.r * 0.4) {
+          aiEntity.score += 1;
+          document.getElementById("aiScore").textContent = String(aiEntity.score);
+          playTone(220, 0.35, "sawtooth", 0.09);
+          resetPositionsAfterGoal("ai");
+          return;
+        }
+        if (ballEntity.x > W - goalDepth - ballEntity.r * 0.4) {
+          playerEntity.score += 1;
+          document.getElementById("playerScore").textContent = String(playerEntity.score);
+          playTone(880, 0.3, "triangle", 0.1);
+          resetPositionsAfterGoal("player");
+          return;
+        }
+      }
+
+      // Ground bounce
+      if (ballEntity.y > groundY - ballEntity.r) {
+        ballEntity.y = groundY - ballEntity.r;
+        ballEntity.vy = -Math.abs(ballEntity.vy) * 0.76;
+        ballEntity.vx *= 0.88;
+      }
+
+      // Collisions with entities
+      [
+        { ent: playerEntity, isPlayer: true },
+        { ent: aiEntity, isPlayer: false }
+      ].forEach(({ ent, isPlayer }) => {
+        if (ent.stun > 0) return;
+        const dx = ballEntity.x - ent.x;
+        const dy = ballEntity.y - ent.y;
+        const dist = Math.hypot(dx, dy);
+        const minDist = ballEntity.r + ent.r;
+        if (dist > 0 && dist < minDist) {
+          const nx = dx / dist;
+          const ny = dy / dist;
+          ballEntity.x = ent.x + nx * (minDist + 1);
+          ballEntity.y = ent.y + ny * (minDist + 1);
+
+          const isKicking = isPlayer
+            ? keys.kick
+            : Math.abs(ballEntity.x - ent.x) < aiConfig.kickRange && ballEntity.y <= ent.y + 12;
+          const power = isKicking ? 14.5 : 8.2;
+
+          ballEntity.vx = nx * power + ent.vx * 0.65;
+          ballEntity.vy = ny * power - 3.5;
+          playTone(isKicking ? 540 : 300, 0.11, "square", 0.05);
+        }
+      });
+    }
+
+    function renderScene() {
+      const canvas = document.getElementById("gameCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const groundY = H - 72;
+      const goalTopY = groundY - 145;
+      const goalDepth = 76;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Stadium night sky & floodlights
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
+      skyGrad.addColorStop(0, "#071024");
+      skyGrad.addColorStop(0.65, "#102447");
+      skyGrad.addColorStop(1, "#183b2b");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, groundY);
+
+      // Crowd stands dots
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 38; col++) {
+          const cx = 24 + col * 24 + (row % 2) * 8;
+          const cy = 62 + row * 18;
+          ctx.fillStyle = `hsla(${(col * 37 + row * 70) % 360}, 75%, 60%, 0.45)`;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Pitch grass
+      const turfGrad = ctx.createLinearGradient(0, groundY, 0, H);
+      turfGrad.addColorStop(0, "#15803d");
+      turfGrad.addColorStop(1, "#0b4f26");
+      ctx.fillStyle = turfGrad;
+      ctx.fillRect(0, groundY, W, H - groundY);
+
+      // Center line & circle
+      ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, groundY);
+      ctx.lineTo(W / 2, H);
+      ctx.stroke();
+
+      // Goals (Left & Right)
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 4;
+      // Left goal
+      ctx.strokeRect(12, goalTopY, goalDepth, groundY - goalTopY);
+      // Right goal
+      ctx.strokeRect(W - 12 - goalDepth, goalTopY, goalDepth, groundY - goalTopY);
+
+      // Referee figure
+      ctx.save();
+      ctx.translate(refEntity.x, refEntity.y);
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(-10, 14, 20, 22);
+      ctx.restore();
+
+      // Draw Player & AI
+      const aiCust = {
+        ball: currentUser.customization.ball,
+        face: "f3",
+        eyes: "sharp",
+        kit: "blue",
+        glasses: "none",
+        badge: "none"
+      };
+      // Map AI kit safely
+      const aiKitObj = {
+        ball: currentUser.customization.ball,
+        face: "f3",
+        eyes: "sharp",
+        kit: "yellow",
+        glasses: "sport",
+        badge: "none"
+      };
+
+      drawPlayerCharacter(ctx, playerEntity.x, playerEntity.y, playerEntity.r, currentUser.customization, playerEntity.facing, playerEntity.stun);
+      drawPlayerCharacter(ctx, aiEntity.x, aiEntity.y, aiEntity.r, aiKitObj, aiEntity.facing, aiEntity.stun);
+
+      // Ball
+      drawBallShape(ctx, ballEntity.x, ballEntity.y, ballEntity.r, currentUser.customization.ball, ballEntity.angle);
+
+      // Active Emoji Bubble over player
+      if (activeEmoji && performance.now() < activeEmoji.expiresAt) {
+        ctx.save();
+        ctx.font = "bold 20px sans-serif";
+        ctx.textAlign = "center";
+        const bx = playerEntity.x;
+        const by = playerEntity.y - playerEntity.r - 36;
+        ctx.fillStyle = "rgba(9, 15, 28, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect(bx - 76, by - 22, 152, 32, 12);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(activeEmoji.text, bx, by);
+        ctx.restore();
+      }
+
+      // End of Match Overlay
+      if (matchFinished) {
+        ctx.fillStyle = "rgba(4, 8, 18, 0.78)";
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 36px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(matchResultBanner, W / 2, H / 2 - 26);
+
+        ctx.font = "bold 24px sans-serif";
+        ctx.fillStyle = "#00f5a0";
+        ctx.fillText(`${playerEntity.score} - ${aiEntity.score}`, W / 2, H / 2 + 22);
+
+        ctx.font = "16px sans-serif";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(I18N[currentLang].playAgain + " → " + I18N[currentLang].startCompetitive, W / 2, H / 2 + 64);
+      }
+    }
+
+    // Keyboard & Touch bindings
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.jump = true;
+      if (e.key === " " || e.key === "k" || e.key === "K" || e.key === "Enter") {
+        if (matchActive) {
+          e.preventDefault();
+          keys.kick = true;
+        }
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.jump = false;
+      if (e.key === " " || e.key === "k" || e.key === "K" || e.key === "Enter") keys.kick = false;
+    });
+
+    function bindHoldButton(id, prop) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const setOn = (ev) => { ev.preventDefault(); keys[prop] = true; };
+      const setOff = (ev) => { ev.preventDefault(); keys[prop] = false; };
+      btn.addEventListener("pointerdown", setOn);
+      btn.addEventListener("pointerup", setOff);
+      btn.addEventListener("pointerleave", setOff);
+      btn.addEventListener("pointercancel", setOff);
+    }
+
+    bindHoldButton("btnLeft", "left");
+    bindHoldButton("btnRight", "right");
+    bindHoldButton("btnJump", "jump");
+    bindHoldButton("btnKick", "kick");
+
+    // Initialize language
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
