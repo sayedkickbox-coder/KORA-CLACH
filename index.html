@@ -1,2053 +1,2187 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KoraClash | كورة كلاش</title>
-  <style>
-    :root {
-      --bg-dark: #070b14;
-      --bg-card: rgba(16, 24, 42, 0.92);
-      --bg-panel: rgba(25, 37, 63, 0.85);
-      --accent: #00f5a0;
-      --accent-2: #00d9f5;
-      --gold: #ffd13b;
-      --danger: #ff3b5c;
-      --text: #f3f7ff;
-      --muted: #93a4c3;
-      --border: rgba(255, 255, 255, 0.12);
-      --radius: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(0, 245, 160, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 15%, rgba(0, 217, 245, 0.14), transparent 40%),
-        linear-gradient(180deg, #060911 0%, #0d1526 100%);
-      color: var(--text);
-      overflow-x: hidden;
-    }
-
-    .app-shell {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    /* Top Bar */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      backdrop-filter: blur(10px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #041018;
-      padding: 5px 10px;
-      border-radius: 10px;
-      font-weight: 900;
-    }
-
-    .topbar-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .lang-group {
-      display: flex;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .lang-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #05111a;
-    }
-
-    .coin-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, rgba(255, 209, 59, 0.22), rgba(255, 166, 0, 0.14));
-      border: 1px solid rgba(255, 209, 59, 0.65);
-      color: var(--gold);
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-      font-family: inherit;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #051018;
-      box-shadow: 0 6px 20px rgba(0, 245, 160, 0.25);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      border-radius: 10px;
-    }
-
-    /* Card Containers */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Auth Screen */
-    .auth-wrap {
-      max-width: 440px;
-      margin: 24px auto;
-    }
-
-    .auth-title {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
-      text-align: center;
-    }
-
-    .auth-sub {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-    }
-
-    .form-group {
-      margin-bottom: 13px;
-    }
-
-    .form-label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .input-control {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(8, 13, 24, 0.85);
-      color: var(--text);
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .input-control:focus {
-      border-color: var(--accent-2);
-    }
-
-    .password-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .password-wrap .input-control {
-      padding-inline-end: 42px;
-    }
-
-    .eye-btn {
-      position: absolute;
-      inset-inline-end: 8px;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 1.05rem;
-      padding: 4px 6px;
-    }
-
-    .eye-btn:hover {
-      color: var(--text);
-    }
-
-    .auth-switch-link {
-      display: block;
-      width: 100%;
-      margin-top: 12px;
-      background: transparent;
-      border: none;
-      color: var(--accent-2);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      text-align: center;
-      font-family: inherit;
-    }
-
-    .auth-switch-link:hover {
-      text-decoration: underline;
-    }
-
-    .error-msg {
-      color: #ff6b81;
-      background: rgba(255, 59, 92, 0.14);
-      border: 1px solid rgba(255, 59, 92, 0.4);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    /* Lobby & Horizontal Customization */
-    .lobby-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .customizer-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 780px) {
-      .customizer-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .preview-box {
-      background: radial-gradient(circle at 50% 25%, rgba(0, 245, 160, 0.18), rgba(10, 17, 32, 0.95) 75%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      text-align: center;
-    }
-
-    .preview-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 11px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #05111a;
-      border-color: transparent;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-      gap: 10px;
-      min-height: 150px;
-    }
-
-    .option-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      cursor: pointer;
-      text-align: center;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-      font-family: inherit;
-      color: var(--text);
-    }
-
-    .option-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(0, 217, 245, 0.5);
-    }
-
-    .option-card.selected {
-      background: rgba(0, 245, 160, 0.14);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .swatch-row {
-      display: flex;
-      justify-content: center;
-      gap: 5px;
-      margin-bottom: 6px;
-    }
-
-    .swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.45);
-    }
-
-    .option-name {
-      font-size: 0.83rem;
-      font-weight: 700;
-    }
-
-    /* Difficulty Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 7, 15, 0.8);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
-    }
-
-    .diff-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 16px 0;
-    }
-
-    .diff-btn {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.96rem;
-      cursor: pointer;
-      font-family: inherit;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .diff-btn:hover {
-      border-color: var(--accent);
-      background: rgba(0, 245, 160, 0.12);
-    }
-
-    /* Game Arena */
-    .match-hud {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      background: rgba(9, 15, 28, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-    }
-
-    .team-score {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 1.15rem;
-    }
-
-    .team-score.opp {
-      justify-content: flex-end;
-    }
-
-    .score-pill {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 4px 12px;
-      border-radius: 10px;
-      font-size: 1.3rem;
-      color: var(--accent);
-    }
-
-    .timer-box {
-      text-align: center;
-      background: rgba(255, 209, 59, 0.14);
-      border: 1px solid rgba(255, 209, 59, 0.45);
-      color: var(--gold);
-      padding: 5px 14px;
-      border-radius: 11px;
-      font-weight: 900;
-      font-size: 1.1rem;
-    }
-
-    .canvas-wrapper {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.14);
-      background: #0b192c;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-    }
-
-    .card-banner {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(12, 18, 30, 0.92);
-      border: 1px solid var(--gold);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .mini-card-icon {
-      display: inline-block;
-      width: 13px;
-      height: 18px;
-      border-radius: 3px;
-    }
-
-    .emoji-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .emoji-btn {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .emoji-btn:hover {
-      background: rgba(0, 217, 245, 0.18);
-      border-color: var(--accent-2);
-    }
-
-    .touch-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .move-group, .action-group {
-      display: flex;
-      gap: 10px;
-    }
-
-    .pad-btn {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-size: 1.25rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pad-btn:active {
-      background: rgba(0, 245, 160, 0.25);
-      border-color: var(--accent);
-    }
-
-    .pad-btn.kick-btn {
-      background: linear-gradient(135deg, rgba(0, 245, 160, 0.25), rgba(0, 217, 245, 0.25));
-      border-color: var(--accent);
-      font-size: 0.85rem;
-      width: 72px;
-    }
-
-    /* Owner Dashboard */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.86rem;
-    }
-
-    th, td {
-      padding: 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: start;
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KoraClash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Inter:wght@600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #020617;
+            color: #f8fafc;
+            font-family: 'Cairo', 'Inter', sans-serif;
+            touch-action: manipulation;
+        }
+        /* Strictly force LTR for gameplay controls so Left is ALWAYS left and Right is ALWAYS right */
+        .controls-ltr {
+            direction: ltr !important;
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .btn-press {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 4px 0 rgba(2, 6, 23, 0.78), 0 10px 22px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.09s ease, filter 0.14s ease, border-color 0.14s ease;
+            touch-action: none;
+        }
+        .btn-press::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 58%);
+            pointer-events: none;
+        }
+        .btn-press:hover {
+            filter: brightness(1.08);
+            border-color: rgba(52, 211, 153, 0.55);
+        }
+        .btn-press:active, .btn-press.active {
+            transform: translateY(3px) scale(0.96);
+            box-shadow: 0 1px 0 rgba(2, 6, 23, 0.85), 0 4px 10px rgba(2, 6, 23, 0.35), inset 0 2px 6px rgba(0, 0, 0, 0.35);
+            filter: brightness(1.16);
+        }
+        .pad-btn {
+            border-radius: 1.35rem;
+            background: transparent;
+            border: 1.5px solid rgba(148, 163, 184, 0.35);
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        .pad-btn::after {
+            display: none;
+        }
+        .pad-btn:hover {
+            filter: none;
+            background: rgba(148, 163, 184, 0.08);
+            border-color: rgba(148, 163, 184, 0.65);
+        }
+        .pad-btn:active, .pad-btn.active {
+            transform: translateY(2px) scale(0.95);
+            background: rgba(148, 163, 184, 0.16);
+            box-shadow: none;
+            filter: none;
+        }
+        .pad-action-jump {
+            background: transparent !important;
+            border: 1.5px solid rgba(148, 163, 184, 0.4) !important;
+            box-shadow: none !important;
+        }
+        .pad-action-kick {
+            background: transparent !important;
+            border: 2px solid rgba(148, 163, 184, 0.55) !important;
+            box-shadow: none !important;
+        }
+        .no-scroll::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .no-scroll::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.45);
+            border-radius: 999px;
+        }
+        @keyframes popFloat {
+            0% { transform: translate(-50%, -20%) scale(0.6); opacity: 0; }
+            20% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
+            80% { transform: translate(-50%, -65%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -95%) scale(0.85); opacity: 0; }
+        }
+        .commentary-anim {
+            animation: popFloat 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes cardShake {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-4deg) scale(1); }
+            25% { transform: translate(-52%, -50%) rotate(4deg) scale(1.08); }
+            50% { transform: translate(-48%, -50%) rotate(-4deg) scale(1.08); }
+            75% { transform: translate(-50%, -52%) rotate(3deg) scale(1.05); }
+        }
+        .card-anim {
+            animation: cardShake 0.45s ease-in-out 2;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+    </style>
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Top Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-badge">KC</span>
-        <span data-i18n="brandName">كورة كلاش</span>
-      </div>
+<body class="w-screen h-screen overflow-hidden relative select-none">
 
-      <div class="topbar-right">
-        <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="ar" onclick="setLanguage('ar')">عربي</button>
-          <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
-          <button type="button" class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">Français</button>
+    <!-- ==================== GLOBAL CANVAS (Used in Match) ==================== -->
+    <canvas id="gameCanvas" class="hidden absolute inset-0 z-0"></canvas>
+
+    <!-- ==================== 1. AUTHENTICATION SCREEN ==================== -->
+    <div id="authScreen" class="absolute inset-0 z-50 flex flex-col items-center justify-center p-3 sm:p-6 bg-gradient-to-br from-slate-950 via-emerald-950/60 to-slate-950 overflow-hidden">
+        <!-- Floating Language Switcher Top -->
+        <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+            <div class="flex items-center gap-1.5 glass px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-black text-emerald-400">
+                <span>⚽</span>
+                <span data-i18n="appTitle">KoraClash</span>
+            </div>
+            <div class="flex items-center gap-1 glass p-1 rounded-full">
+                <button type="button" onclick="setLanguage('ar')" class="lang-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition" data-lang="ar">عربي</button>
+                <button type="button" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition" data-lang="en">EN</button>
+                <button type="button" onclick="setLanguage('fr')" class="lang-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition" data-lang="fr">FR</button>
+            </div>
         </div>
 
-        <div id="hudCoins" class="coin-box hidden">
-          <span>🪙</span>
-          <span id="coinCount">50</span>
-          <span data-i18n="coinWord">كوين</span>
+        <!-- Auth Card -->
+        <div class="glass w-full max-w-md rounded-3xl p-5 sm:p-7 shadow-2xl border-emerald-500/30 flex flex-col gap-3 sm:gap-4">
+            <div class="text-center">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-2xl sm:text-3xl shadow-lg mb-2">⚽</div>
+                <h1 class="text-xl sm:text-2xl font-black text-white" data-i18n="appTitle">KoraClash</h1>
+                <p id="authSubtitle" class="text-xs sm:text-sm text-slate-300 mt-0.5" data-i18n="loginSubtitle">سجّل دخولك وابدأ التحدي</p>
+            </div>
+
+            <!-- Error / Info Banner -->
+            <div id="authError" class="hidden bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-bold px-3 py-2 rounded-xl text-center"></div>
+
+            <!-- Form -->
+            <form id="authForm" class="flex flex-col gap-2.5 sm:gap-3" onsubmit="handleAuthSubmit(event)">
+                <!-- Name (Sign Up only) -->
+                <div id="nameGroup" class="hidden">
+                    <label class="block text-[11px] sm:text-xs font-bold text-slate-300 mb-1" data-i18n="labelName">الاسم</label>
+                    <input id="inputName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 focus:border-emerald-400 outline-none text-white text-sm" data-i18n-placeholder="phName" placeholder="اكتب اسمك">
+                </div>
+
+                <!-- Username (Sign Up only, optional) -->
+                <div id="usernameGroup" class="hidden">
+                    <label class="block text-[11px] sm:text-xs font-bold text-slate-300 mb-1" data-i18n="labelUsername">اسم المستخدم (اختياري)</label>
+                    <input id="inputUsername" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 focus:border-emerald-400 outline-none text-white text-sm" data-i18n-placeholder="phUsername" placeholder="مثال: ahmed_10">
+                </div>
+
+                <!-- Mobile Number / Identifier (Login accepts Mobile, Name, or Username) -->
+                <div>
+                    <label id="phoneLabel" class="block text-[11px] sm:text-xs font-bold text-slate-300 mb-1" data-i18n="labelLoginId">رقم الموبايل أو الاسم أو اسم المستخدم</label>
+                    <input id="inputPhone" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 focus:border-emerald-400 outline-none text-white text-sm" data-i18n-placeholder="phLoginId" placeholder="رقم الموبايل أو الاسم أو اسم المستخدم">
+                </div>
+
+                <!-- Password with Eye Toggle -->
+                <div>
+                    <label class="block text-[11px] sm:text-xs font-bold text-slate-300 mb-1" data-i18n="labelPass">كلمة المرور</label>
+                    <div class="relative">
+                        <input id="inputPass" type="password" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 focus:border-emerald-400 outline-none text-white text-sm pr-11 pl-11" data-i18n-placeholder="phPass" placeholder="••••••••">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute top-1/2 -translate-y-1/2 right-3 text-slate-300 hover:text-white text-lg px-1" id="eyeBtn" title="Show/Hide">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="authSubmitBtn" class="btn-press w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-xl shadow-emerald-900/40 mt-1" data-i18n="enterArena">
+                    ابدأ التحدي
+                </button>
+                <button type="button" onclick="enterDemoGuest()" class="btn-press w-full py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-white/15 text-emerald-300 font-bold text-xs sm:text-sm" data-i18n="guestPlay">
+                    دخول سريع كضيف
+                </button>
+            </form>
+
+            <!-- Toggle Login / Sign Up -->
+            <div class="text-center pt-1 relative z-10">
+                <button type="button" onclick="toggleAuthMode()" id="toggleAuthBtn" class="cursor-pointer py-1 px-2 text-xs sm:text-sm font-bold text-sky-300 hover:text-sky-200 underline underline-offset-4 transition" data-i18n="noAccount">
+                    ليس لديك حساب؟ يمكنك الآن إضافة حساب جديد
+                </button>
+            </div>
         </div>
-
-        <div id="hudUser" class="user-chip hidden">
-          <span id="currentUserLabel"></span>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="logout()" data-i18n="logout">خروج</button>
-        </div>
-      </div>
-    </header>
-
-    <!-- 1. Unified Auth Screen -->
-    <section id="authScreen" class="card auth-wrap">
-      <h1 id="authTitle" class="auth-title" data-i18n="loginTitle">تسجيل الدخول</h1>
-      <p id="authSub" class="auth-sub" data-i18n="loginSub">ادخل بياناتك للانضمام إلى الملعب</p>
-
-      <div id="authError" class="error-msg hidden"></div>
-
-      <!-- Login Form -->
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label class="form-label" for="loginIdentity" data-i18n="nameOrPhone">الاسم أو رقم الموبايل</label>
-          <input id="loginIdentity" type="text" class="input-control" required autocomplete="username" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="loginPassword" data-i18n="password">كلمة المرور</label>
-          <div class="password-wrap">
-            <input id="loginPassword" type="password" class="input-control" required autocomplete="current-password" />
-            <button type="button" class="eye-btn" onclick="togglePassword('loginPassword', this)" aria-label="Toggle password">👁️</button>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="enterArena">دخول إلى الساحة</button>
-      </form>
-
-      <!-- Register Form -->
-      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-        <div class="form-group">
-          <label class="form-label" for="regName" data-i18n="playerName">اسم اللاعب</label>
-          <input id="regName" type="text" class="input-control" required />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="regPhone" data-i18n="phoneNumber">رقم الموبايل</label>
-          <input id="regPhone" type="tel" class="input-control" required />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="regPassword" data-i18n="password">كلمة المرور</label>
-          <div class="password-wrap">
-            <input id="regPassword" type="password" class="input-control" required minlength="3" />
-            <button type="button" class="eye-btn" onclick="togglePassword('regPassword', this)" aria-label="Toggle password">👁️</button>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="createAccountBtn">إنشاء الحساب والبدء</button>
-      </form>
-
-      <button type="button" id="authSwitchBtn" class="auth-switch-link" onclick="toggleAuthMode()" data-i18n="noAccountPrompt">
-        أليس لديك حساب؟ يمكنك الآن إضافة حساب جديد
-      </button>
-    </section>
-
-    <!-- 2. Player Lobby & Customization -->
-    <section id="lobbyScreen" class="card hidden">
-      <div class="lobby-top">
-        <div>
-          <h2 style="margin: 0 0 4px;" data-i18n="lockerTitle">تجهيز اللاعب والكرة</h2>
-          <div style="color: var(--muted); font-size: 0.88rem;" data-i18n="lockerSub">اختر تبويباً لتخصيص مظهرك وكرتك قبل المباراة</div>
-        </div>
-
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-secondary" onclick="soundEnabled = !soundEnabled; updateSoundBtn();" id="soundToggleBtn"></button>
-          <button type="button" class="btn btn-primary" onclick="openDifficultyModal()" data-i18n="startCompetitive">ابدأ المباراة التنافسية</button>
-        </div>
-      </div>
-
-      <div class="customizer-layout">
-        <!-- Live Preview -->
-        <div class="preview-box">
-          <div class="preview-title" data-i18n="livePreview">معاينة مباشرة</div>
-          <canvas id="previewCanvas" width="240" height="220" style="width: 100%; max-width: 240px; height: auto; aspect-ratio: 240/220;"></canvas>
-        </div>
-
-        <!-- Horizontal Tabs + Options -->
-        <div>
-          <div class="tabs-bar" role="tablist">
-            <button type="button" class="tab-btn active" data-tab="ball" onclick="selectTab('ball')" data-i18n="tabBall">الكرة</button>
-            <button type="button" class="tab-btn" data-tab="face" onclick="selectTab('face')" data-i18n="tabFace">الوجه والبشرة</button>
-            <button type="button" class="tab-btn" data-tab="eyes" onclick="selectTab('eyes')" data-i18n="tabEyes">شكل العيون</button>
-            <button type="button" class="tab-btn" data-tab="kit" onclick="selectTab('kit')" data-i18n="tabKit">الطقم والملابس</button>
-            <button type="button" class="tab-btn" data-tab="glasses" onclick="selectTab('glasses')" data-i18n="tabGlasses">النظارات</button>
-            <button type="button" class="tab-btn" data-tab="badge" onclick="selectTab('badge')" data-i18n="tabBadge">الشارة</button>
-          </div>
-
-          <div id="optionsGrid" class="options-grid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Match Arena -->
-    <section id="gameScreen" class="card hidden">
-      <div class="match-hud">
-        <div class="team-score">
-          <span id="hudPlayerName"></span>
-          <span id="playerScore" class="score-pill">0</span>
-        </div>
-
-        <div class="timer-box">
-          <span id="matchTimer">60</span><span data-i18n="secShort">ث</span>
-        </div>
-
-        <div class="team-score opp">
-          <span id="aiScore" class="score-pill">0</span>
-          <span data-i18n="rivalName">الخصم</span>
-        </div>
-      </div>
-
-      <div class="canvas-wrapper">
-        <canvas id="gameCanvas" width="960" height="540"></canvas>
-        <div id="refereeBanner" class="card-banner hidden">
-          <span id="refCardColor" class="mini-card-icon"></span>
-          <span id="refCardText"></span>
-        </div>
-      </div>
-
-      <!-- In-Match Emoji Reactions -->
-      <div class="emoji-bar">
-        <button type="button" class="emoji-btn" onclick="triggerEmoji('whoa')" data-i18n="emoWhoa">😱 يا للهول!</button>
-        <button type="button" class="emoji-btn" onclick="triggerEmoji('fire')" data-i18n="emoFire">🔥 نار</button>
-        <button type="button" class="emoji-btn" onclick="triggerEmoji('golazo')" data-i18n="emoGolazo">⚽ هدف عالمي!</button>
-        <button type="button" class="emoji-btn" onclick="triggerEmoji('lol')" data-i18n="emoLol">😂 كورة عجيبة</button>
-      </div>
-
-      <!-- Touch / On-Screen Controls -->
-      <div class="touch-controls">
-        <div class="move-group">
-          <button type="button" class="pad-btn" id="btnLeft">◀</button>
-          <button type="button" class="pad-btn" id="btnRight">▶</button>
-        </div>
-
-        <div class="action-group">
-          <button type="button" class="pad-btn" id="btnJump">▲</button>
-          <button type="button" class="pad-btn kick-btn" id="btnKick" data-i18n="kickBtn">شوت</button>
-        </div>
-      </div>
-
-      <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="abortToLobby()" data-i18n="backLobby">العودة للتجهيز</button>
-      </div>
-    </section>
-
-    <!-- 4. Owner Dashboard -->
-    <section id="ownerScreen" class="card hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <div>
-          <h2 style="margin: 0 0 4px;" data-i18n="ownerTitle">لوحة الحسابات المسجلة</h2>
-          <div style="color: var(--muted); font-size: 0.88rem;">
-            <span data-i18n="totalAccounts">إجمالي الحسابات</span>: <strong id="ownerTotalCount">0</strong>
-          </div>
-        </div>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="logout()" data-i18n="logout">خروج</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="colName">الاسم</th>
-              <th data-i18n="colPhone">رقم الموبايل</th>
-              <th data-i18n="colCoins">الكوين</th>
-              <th data-i18n="colMatches">المباريات</th>
-              <th data-i18n="colWins">الفوز</th>
-              <th data-i18n="colGoals">الأهداف</th>
-            </tr>
-          </thead>
-          <tbody id="ownerAccountsBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-
-  <!-- Difficulty Modal -->
-  <div id="difficultyModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <h3 style="margin: 0 0 6px;" data-i18n="chooseDifficulty">اختر مستوى الصعوبة</h3>
-      <p style="margin: 0; color: var(--muted); font-size: 0.86rem;" data-i18n="difficultyHint">حدد قوة الخصم قبل انطلاق صافرة البداية</p>
-
-      <div class="diff-list">
-        <button type="button" class="diff-btn" onclick="startMatch('easy')">
-          <span data-i18n="diffEasy">سهل</span>
-          <span>⭐</span>
-        </button>
-        <button type="button" class="diff-btn" onclick="startMatch('medium')">
-          <span data-i18n="diffMedium">متوسط</span>
-          <span>⭐⭐</span>
-        </button>
-        <button type="button" class="diff-btn" onclick="startMatch('hard')">
-          <span data-i18n="diffHard">صعب</span>
-          <span>⭐⭐⭐</span>
-        </button>
-      </div>
-
-      <button type="button" class="btn btn-secondary btn-sm" onclick="closeDifficultyModal()" data-i18n="cancel">إلغاء</button>
     </div>
-  </div>
 
-  <script>
-    const STORAGE_KEY = "koraclash_accounts_v1";
-    const LANG_KEY = "koraclash_lang_v1";
-    const OWNER_USER = "ibrahim";
-    const OWNER_PASS = "2013128";
+    <!-- ==================== 2. MAIN HUB (LOCKER, SHOP & MATCH SETUP) ==================== -->
+    <div id="hubScreen" class="hidden absolute inset-0 z-40 flex flex-col w-screen h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-emerald-950/60 overflow-hidden">
+        <!-- Top Bar -->
+        <header class="shrink-0 flex items-center justify-between px-2.5 sm:px-5 py-2 glass border-b border-white/10 z-10">
+            <!-- Player Info & Coins -->
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div class="flex items-center gap-1.5 bg-slate-800/80 px-2.5 py-1 rounded-xl border border-white/10 max-w-[140px] sm:max-w-[200px]">
+                    <span class="text-sm">👤</span>
+                    <span id="hubUserName" class="text-xs sm:text-sm font-black text-white truncate">اللاعب</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/50 px-2.5 py-1 rounded-xl">
+                    <span class="text-sm">🪙</span>
+                    <span id="hubCoins" class="text-xs sm:text-sm font-black text-amber-300">100</span>
+                </div>
+            </div>
 
-    const I18N = {
-      ar: {
-        brandName: "كورة كلاش",
-        coinWord: "كوين",
-        logout: "خروج",
-        loginTitle: "تسجيل الدخول",
-        loginSub: "ادخل بياناتك للانضمام إلى الملعب",
-        registerTitle: "إضافة حساب جديد",
-        registerSub: "أنشئ حسابك واحفظ تقدمك والكوين الخاص بك",
-        nameOrPhone: "الاسم أو رقم الموبايل",
-        password: "كلمة المرور",
-        enterArena: "دخول إلى الساحة",
-        playerName: "اسم اللاعب",
-        phoneNumber: "رقم الموبايل",
-        createAccountBtn: "إنشاء الحساب والبدء",
-        noAccountPrompt: "أليس لديك حساب؟ يمكنك الآن إضافة حساب جديد",
-        haveAccountPrompt: "لديك حساب بالفعل؟ تسجيل الدخول",
-        invalidLogin: "الاسم أو رقم الموبايل أو كلمة المرور غير صحيحة",
-        duplicateAccount: "هذا الاسم أو رقم الموبايل مسجل من قبل",
-        lockerTitle: "تجهيز اللاعب والكرة",
-        lockerSub: "اختر تبويباً لتخصيص مظهرك وكرتك قبل المباراة",
-        startCompetitive: "ابدأ المباراة التنافسية",
-        livePreview: "معاينة مباشرة",
-        tabBall: "الكرة",
-        tabFace: "الوجه والبشرة",
-        tabEyes: "شكل العيون",
-        tabKit: "الطقم والملابس",
-        tabGlasses: "النظارات",
-        tabBadge: "الشارة",
-        secShort: "ث",
-        rivalName: "الخصم",
-        kickBtn: "شوت",
-        backLobby: "العودة للتجهيز",
-        chooseDifficulty: "اختر مستوى الصعوبة",
-        difficultyHint: "حدد قوة الخصم قبل انطلاق صافرة البداية",
-        diffEasy: "سهل",
-        diffMedium: "متوسط",
-        diffHard: "صعب",
-        cancel: "إلغاء",
-        ownerTitle: "لوحة الحسابات المسجلة",
-        totalAccounts: "إجمالي الحسابات",
-        colName: "الاسم",
-        colPhone: "رقم الموبايل",
-        colCoins: "الكوين",
-        colMatches: "المباريات",
-        colWins: "الفوز",
-        colGoals: "الأهداف",
-        soundOn: "🔊 الصوت: يعمل",
-        soundOff: "🔇 الصوت: مكتوم",
-        yellowCardMsg: "صافرة الحكم! كارت أصفر لتدخل قوي",
-        redCardMsg: "قرار الحكم! كارت أحمر — إيقاف مؤقت",
-        emoWhoa: "😱 يا للهول!",
-        emoFire: "🔥 نار",
-        emoGolazo: "⚽ هدف عالمي!",
-        emoLol: "😂 كورة عجيبة",
-        winBanner: "فوز رائع! +25 كوين",
-        drawBanner: "تعادل مثير! +10 كوين",
-        loseBanner: "هزيمة هذه المرة! +5 كوين",
-        playAgain: "العب مرة أخرى"
-      },
-      en: {
-        brandName: "KoraClash",
-        coinWord: "Coins",
-        logout: "Logout",
-        loginTitle: "Login",
-        loginSub: "Enter your credentials to join the pitch",
-        registerTitle: "Add New Account",
-        registerSub: "Create an account to save your coins and stats",
-        nameOrPhone: "Name or Phone Number",
-        password: "Password",
-        enterArena: "Enter the Arena",
-        playerName: "Player Name",
-        phoneNumber: "Phone Number",
-        createAccountBtn: "Create Account & Play",
-        noAccountPrompt: "Don't have an account? Add a new account now",
-        haveAccountPrompt: "Already have an account? Login",
-        invalidLogin: "Invalid name, phone number, or password",
-        duplicateAccount: "This name or phone number is already registered",
-        lockerTitle: "Player & Ball Locker",
-        lockerSub: "Select a tab to customize your look and ball before match",
-        startCompetitive: "Start Competitive Match",
-        livePreview: "Live Preview",
-        tabBall: "Ball",
-        tabFace: "Face & Skin",
-        tabEyes: "Eyes Style",
-        tabKit: "Kit & Outfit",
-        tabGlasses: "Glasses",
-        tabBadge: "Badge",
-        secShort: "s",
-        rivalName: "Rival",
-        kickBtn: "KICK",
-        backLobby: "Back to Locker",
-        chooseDifficulty: "Choose Difficulty",
-        difficultyHint: "Pick opponent strength before kickoff",
-        diffEasy: "Easy",
-        diffMedium: "Medium",
-        diffHard: "Hard",
-        cancel: "Cancel",
-        ownerTitle: "Registered Accounts Dashboard",
-        totalAccounts: "Total Accounts",
-        colName: "Name",
-        colPhone: "Phone",
-        colCoins: "Coins",
-        colMatches: "Matches",
-        colWins: "Wins",
-        colGoals: "Goals",
-        soundOn: "🔊 Sound: ON",
-        soundOff: "🔇 Sound: OFF",
-        yellowCardMsg: "Referee whistle! Yellow card for tough tackle",
-        redCardMsg: "Referee call! Red card — brief cooldown",
-        emoWhoa: "😱 Whoa!",
-        emoFire: "🔥 Fire",
-        emoGolazo: "⚽ Golazo!",
-        emoLol: "😂 Wild play",
-        winBanner: "Victory! +25 Coins",
-        drawBanner: "Draw! +10 Coins",
-        loseBanner: "Defeat! +5 Coins",
-        playAgain: "Play Again"
-      },
-      fr: {
-        brandName: "KoraClash",
-        coinWord: "Pièces",
-        logout: "Déconnexion",
-        loginTitle: "Connexion",
-        loginSub: "Entrez vos identifiants pour entrer sur le terrain",
-        registerTitle: "Ajouter un nouveau compte",
-        registerSub: "Créez un compte pour sauvegarder vos pièces et stats",
-        nameOrPhone: "Nom ou numéro de téléphone",
-        password: "Mot de passe",
-        enterArena: "Entrer dans l'arène",
-        playerName: "Nom du joueur",
-        phoneNumber: "Numéro de téléphone",
-        createAccountBtn: "Créer le compte et jouer",
-        noAccountPrompt: "Pas de compte ? Ajoutez un nouveau compte maintenant",
-        haveAccountPrompt: "Déjà un compte ? Connexion",
-        invalidLogin: "Nom, numéro ou mot de passe incorrect",
-        duplicateAccount: "Ce nom ou numéro est déjà enregistré",
-        lockerTitle: "Vestiaire Joueur & Ballon",
-        lockerSub: "Choisissez un onglet pour personnaliser votre style et ballon",
-        startCompetitive: "Lancer le match compétitif",
-        livePreview: "Aperçu en direct",
-        tabBall: "Ballon",
-        tabFace: "Visage & Peau",
-        tabEyes: "Style des yeux",
-        tabKit: "Tenue & Maillot",
-        tabGlasses: "Lunettes",
-        tabBadge: "Badge",
-        secShort: "s",
-        rivalName: "Adversaire",
-        kickBtn: "TIR",
-        backLobby: "Retour au vestiaire",
-        chooseDifficulty: "Choisir la difficulté",
-        difficultyHint: "Sélectionnez le niveau de l'adversaire avant le coup d'envoi",
-        diffEasy: "Facile",
-        diffMedium: "Moyen",
-        diffHard: "Difficile",
-        cancel: "Annuler",
-        ownerTitle: "Tableau des comptes inscrits",
-        totalAccounts: "Total des comptes",
-        colName: "Nom",
-        colPhone: "Téléphone",
-        colCoins: "Pièces",
-        colMatches: "Matchs",
-        colWins: "Victoires",
-        colGoals: "Buts",
-        soundOn: "🔊 Son : Activé",
-        soundOff: "🔇 Son : Coupé",
-        yellowCardMsg: "Sifflet de l'arbitre ! Carton jaune",
-        redCardMsg: "Décision de l'arbitre ! Carton rouge — pause courte",
-        emoWhoa: "😱 Incroyable !",
-        emoFire: "🔥 En feu",
-        emoGolazo: "⚽ Lucarne !",
-        emoLol: "😂 Trop drôle",
-        winBanner: "Victoire ! +25 Pièces",
-        drawBanner: "Match nul ! +10 Pièces",
-        loseBanner: "Défaite ! +5 Pièces",
-        playAgain: "Rejouer"
-      }
-    };
+            <!-- Utilities: Lang, Sound, Logout -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <div class="hidden sm:flex items-center gap-1 bg-slate-800/70 p-0.5 rounded-full">
+                    <button type="button" onclick="setLanguage('ar')" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-bold" data-lang="ar">عربي</button>
+                    <button type="button" onclick="setLanguage('en')" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-bold" data-lang="en">EN</button>
+                    <button type="button" onclick="setLanguage('fr')" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-bold" data-lang="fr">FR</button>
+                </div>
+                <button type="button" onclick="cycleLanguage()" class="sm:hidden btn-press glass px-2 py-1 rounded-lg text-[11px] font-bold text-sky-300" id="mobileLangBtn">AR</button>
+                <button type="button" onclick="toggleSound()" class="sound-btn btn-press glass px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1">
+                    <span class="sound-icon">🔊</span>
+                </button>
+                <button type="button" onclick="logout()" class="btn-press bg-rose-600/80 hover:bg-rose-500 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold text-white" data-i18n="logout">خروج</button>
+            </div>
+        </header>
 
-    const CATALOG = {
-      ball: [
-        { id: "classic", name: { ar: "كلاسيك", en: "Classic", fr: "Classique" }, colors: ["#ffffff", "#1d2939"] },
-        { id: "gold", name: { ar: "ذهبية", en: "Golden", fr: "Doré" }, colors: ["#ffd13b", "#b45309"] },
-        { id: "neon", name: { ar: "نيون", en: "Neon", fr: "Néon" }, colors: ["#00f5a0", "#00d9f5"] },
-        { id: "fire", name: { ar: "نارية", en: "Inferno", fr: "Infernal" }, colors: ["#ff512f", "#dd2476"] },
-        { id: "ice", name: { ar: "جليدية", en: "Frost", fr: "Givre" }, colors: ["#a5f3fc", "#0284c7"] },
-        { id: "royal", name: { ar: "ملكية", en: "Royal", fr: "Royal" }, colors: ["#a855f7", "#3b0764"] },
-        { id: "emerald", name: { ar: "زمردية", en: "Emerald", fr: "Émeraude" }, colors: ["#10b981", "#064e3b"] },
-        { id: "galaxy", name: { ar: "مجرة", en: "Galaxy", fr: "Galaxie" }, colors: ["#f472b6", "#1e1b4b"] }
-      ],
-      face: [
-        { id: "f1", name: { ar: "قمحي هادئ", en: "Warm Tan", fr: "Hâlé" }, skin: "#e0ac69", hair: "#2b1d14" },
-        { id: "f2", name: { ar: "فاتح عصري", en: "Fair Modern", fr: "Clair" }, skin: "#f5cba7", hair: "#4a2e1b" },
-        { id: "f3", name: { ar: "أسمر رياضي", en: "Athletic Bronze", fr: "Bronze" }, skin: "#8d5524", hair: "#141414" },
-        { id: "f4", name: { ar: "أنيق أشقر", en: "Blonde Pro", fr: "Blond" }, skin: "#f7dcbe", hair: "#eab308" },
-        { id: "f5", name: { ar: "نجم قرمزي", en: "Crimson Star", fr: "Cramoisi" }, skin: "#e5b89b", hair: "#e11d48" },
-        { id: "f6", name: { ar: "سيبر أزرق", en: "Cyber Blue", fr: "Cyber Bleu" }, skin: "#d9b393", hair: "#0ea5e9" }
-      ],
-      eyes: [
-        { id: "normal", name: { ar: "تركيز", en: "Focused", fr: "Concentré" }, symbol: "👀" },
-        { id: "sharp", name: { ar: "حادة", en: "Sharp", fr: "Vif" }, symbol: "😤" },
-        { id: "happy", name: { ar: "مبتسمة", en: "Cheerful", fr: "Joyeux" }, symbol: "😄" },
-        { id: "cyber", name: { ar: "نيون", en: "Neon Eyes", fr: "Yeux Néon" }, symbol: "⚡" }
-      ],
-      kit: [
-        { id: "red", name: { ar: "أحمر ناري", en: "Crimson Red", fr: "Rouge Vif" }, main: "#dc2626", trim: "#ffffff" },
-        { id: "green", name: { ar: "أخضر ملعب", en: "Pitch Green", fr: "Vert Terrain" }, main: "#16a34a", trim: "#fef08a" },
-        { id: "yellow", name: { ar: "أصفر ذهبي", en: "Solar Yellow", fr: "Jaune Or" }, main: "#eab308", trim: "#111827" },
-        { id: "madrid", name: { ar: "طقم ملكي أبيض", en: "Royal White Kit", fr: "Tenue Royale" }, main: "#f8fafc", trim: "#c6a15b" },
-        { id: "barca", name: { ar: "طقم كتالوني", en: "Blaugrana Kit", fr: "Tenue Blaugrana" }, main: "#7f1d1d", trim: "#1d4ed8" },
-        { id: "ahly", name: { ar: "طقم القلعة", en: "Red Castle Kit", fr: "Tenue Rouge & Or" }, main: "#b91c1c", trim: "#facc15" }
-      ],
-      glasses: [
-        { id: "none", name: { ar: "بدون نظارة", en: "No Glasses", fr: "Sans lunettes" }, symbol: "✖" },
-        { id: "sun", name: { ar: "شمسية", en: "Sunglasses", fr: "Solaires" }, symbol: "🕶️" },
-        { id: "sport", name: { ar: "رياضية", en: "Sport Visor", fr: "Visière Sport" }, symbol: "🥽" },
-        { id: "neon", name: { ar: "نيون ليلية", en: "Neon Shades", fr: "Néon" }, symbol: "👓" }
-      ],
-      badge: [
-        { id: "none", name: { ar: "بدون شارة", en: "No Badge", fr: "Sans badge" }, symbol: "—" },
-        { id: "star", name: { ar: "نجمة ذهبية", en: "Gold Star", fr: "Étoile d'Or" }, symbol: "⭐" },
-        { id: "crown", name: { ar: "تاج القمة", en: "Top Crown", fr: "Couronne" }, symbol: "👑" },
-        { id: "bolt", name: { ar: "صاعقة السرعة", en: "Speed Bolt", fr: "Éclair" }, symbol: "⚡" }
-      ]
-    };
+        <!-- Hub Content Grid (Fits strictly in remaining height) -->
+        <main class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-4 p-2 sm:p-4 overflow-hidden">
+            <!-- Left/Top: Live Character Preview + Match Controls -->
+            <div class="md:col-span-5 flex flex-col gap-2 min-h-0">
+                <!-- Preview Box -->
+                <div class="relative flex-1 min-h-[140px] glass rounded-2xl overflow-hidden border-emerald-500/25 flex flex-col">
+                    <canvas id="previewCanvas" class="w-full h-full flex-1"></canvas>
+                    <div class="absolute top-2 left-2 bg-slate-950/70 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold text-sky-300" data-i18n="livePreview">معاينة حية</div>
+                    <div class="absolute top-2 right-2 flex items-center gap-1.5 pointer-events-auto">
+                        <label class="cursor-pointer bg-slate-950/75 hover:bg-slate-900 border border-white/15 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold text-amber-300 transition">
+                            <span data-i18n="refImage">صورة مرجع</span>
+                            <input id="refImageInput" type="file" accept="image/*" class="hidden" onchange="handleRefImageUpload(event)">
+                        </label>
+                        <button id="adminPanelBtn" type="button" onclick="openAdminScreen()" class="hidden bg-amber-500/90 hover:bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-black transition" data-i18n="adminPanel">لوحة الأدمن</button>
+                    </div>
+                    <div id="refImageTray" class="hidden absolute bottom-2 right-2 bg-slate-950/85 border border-amber-400/40 rounded-xl p-1 flex items-center gap-1.5">
+                        <img id="refImagePreview" alt="Reference" class="w-12 h-12 object-cover rounded-lg border border-white/20">
+                        <button type="button" onclick="clearRefImage()" class="text-[10px] font-bold text-rose-300 hover:text-rose-200 px-1.5 py-1">✕</button>
+                    </div>
+                </div>
 
-    let currentLang = localStorage.getItem(LANG_KEY) || "ar";
-    let isRegisterMode = false;
-    let currentUser = null;
-    let isOwnerMode = false;
-    let activeTab = "ball";
-    let soundEnabled = true;
-    let audioCtx = null;
+                <!-- Match Setup Card -->
+                <div class="shrink-0 glass rounded-2xl p-2.5 sm:p-3 flex flex-col gap-2 border-emerald-500/30">
+                    <div class="grid grid-cols-2 gap-2">
+                        <!-- Difficulty -->
+                        <div>
+                            <div class="text-[10px] sm:text-xs font-bold text-slate-300 mb-1" data-i18n="difficulty">الصعوبة</div>
+                            <div class="grid grid-cols-3 gap-1">
+                                <button type="button" onclick="setDifficulty('easy')" class="diff-btn py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition" data-diff="easy" data-i18n="easy">سهل</button>
+                                <button type="button" onclick="setDifficulty('medium')" class="diff-btn py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition" data-diff="medium" data-i18n="medium">متوسط</button>
+                                <button type="button" onclick="setDifficulty('hard')" class="diff-btn py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition" data-diff="hard" data-i18n="hard">صعب</button>
+                            </div>
+                        </div>
+                        <!-- Duration -->
+                        <div>
+                            <div class="text-[10px] sm:text-xs font-bold text-slate-300 mb-1" data-i18n="duration">الوقت</div>
+                            <div class="grid grid-cols-2 gap-1">
+                                <button type="button" onclick="setDuration(60)" class="dur-btn py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition" data-dur="60">60s</button>
+                                <button type="button" onclick="setDuration(90)" class="dur-btn py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition" data-dur="90">90s</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="startMatch()" class="btn-press w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-900/40 flex items-center justify-center gap-2">
+                        <span>⚽</span>
+                        <span data-i18n="startMatch">ابدأ المباراة</span>
+                    </button>
+                </div>
+            </div>
 
-    // Game runtime state
-    let matchActive = false;
-    let matchFinished = false;
-    let matchResultBanner = "";
-    let matchSeconds = 60;
-    let timerInterval = null;
-    let animFrameId = null;
-    let difficulty = "medium";
+            <!-- Right/Bottom: Customization & Shop Sub-tabs -->
+            <div class="md:col-span-7 flex flex-col glass rounded-2xl overflow-hidden min-h-0">
+                <!-- Sub-tab buttons -->
+                <div class="shrink-0 grid grid-cols-4 gap-1 p-1.5 bg-slate-900/80 border-b border-white/10">
+                    <button type="button" onclick="switchHubTab('body')" class="hub-tab py-1.5 rounded-xl text-[10px] sm:text-xs font-bold transition" data-tab="body" data-i18n="tabBody">الجسم والوجه</button>
+                    <button type="button" onclick="switchHubTab('kit')" class="hub-tab py-1.5 rounded-xl text-[10px] sm:text-xs font-bold transition" data-tab="kit" data-i18n="tabKit">الطقم والملابس</button>
+                    <button type="button" onclick="switchHubTab('ball')" class="hub-tab py-1.5 rounded-xl text-[10px] sm:text-xs font-bold transition" data-tab="ball" data-i18n="tabBall">الكورة</button>
+                    <button type="button" onclick="switchHubTab('stadium')" class="hub-tab py-1.5 rounded-xl text-[10px] sm:text-xs font-bold transition" data-tab="stadium" data-i18n="tabStadium">الملعب والجون</button>
+                </div>
 
-    const keys = { left: false, right: false, jump: false, kick: false };
-    let playerEntity, aiEntity, ballEntity, refEntity;
-    let activeEmoji = null;
-    let cardBannerTimeout = null;
+                <!-- Dynamic Options Area -->
+                <div id="hubTabContent" class="flex-1 overflow-y-auto no-scroll p-2.5 sm:p-4 grid grid-cols-2 sm:grid-cols-3 gap-2 content-start"></div>
+            </div>
+        </main>
+    </div>
 
-    function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.08) {
-      if (!soundEnabled) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_) {}
-    }
+    <!-- ==================== 2B. DEDICATED ADMIN ACCOUNTS OVERVIEW SCREEN ==================== -->
+    <div id="adminScreen" class="hidden absolute inset-0 z-40 flex flex-col w-screen h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-amber-950/30 overflow-hidden">
+        <header class="shrink-0 flex items-center justify-between px-3 sm:px-6 py-3 glass border-b border-white/10">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-lg">🛡️</span>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-lg font-black text-amber-300 truncate" data-i18n="adminOverviewTitle">نظرة عامة على الحسابات (الأدمن)</h1>
+                    <p class="text-[11px] text-slate-300 truncate">ibrahim • KoraClash</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <div class="hidden sm:flex items-center gap-1 bg-slate-800/70 p-0.5 rounded-full">
+                    <button type="button" onclick="setLanguage('ar')" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-bold" data-lang="ar">عربي</button>
+                    <button type="button" onclick="setLanguage('en')" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-bold" data-lang="en">EN</button>
+                    <button type="button" onclick="setLanguage('fr')" class="lang-btn px-2 py-0.5 rounded-full text-[11px] font-bold" data-lang="fr">FR</button>
+                </div>
+                <button type="button" onclick="cycleLanguage()" class="sm:hidden btn-press glass px-2 py-1 rounded-lg text-[11px] font-bold text-sky-300">🌐</button>
+                <button type="button" onclick="logout()" class="btn-press bg-rose-600/85 hover:bg-rose-500 px-3 py-1.5 rounded-xl text-xs font-black text-white" data-i18n="logout">خروج</button>
+            </div>
+        </header>
 
-    function updateSoundBtn() {
-      const btn = document.getElementById("soundToggleBtn");
-      if (!btn) return;
-      btn.textContent = soundEnabled ? I18N[currentLang].soundOn : I18N[currentLang].soundOff;
-    }
+        <main class="flex-1 min-h-0 flex flex-col gap-3 sm:gap-4 p-3 sm:p-6 overflow-hidden">
+            <!-- KPI Cards -->
+            <div class="shrink-0 grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="glass rounded-2xl p-3 sm:p-4 border-sky-400/30">
+                    <div class="text-[11px] sm:text-xs font-bold text-slate-300" data-i18n="kpiTotalAccounts">إجمالي الحسابات</div>
+                    <div id="kpiTotalAccounts" class="text-xl sm:text-3xl font-black text-white mt-1">0</div>
+                </div>
+                <div class="glass rounded-2xl p-3 sm:p-4 border-emerald-400/30">
+                    <div class="text-[11px] sm:text-xs font-bold text-slate-300" data-i18n="kpiActiveAccounts">الحسابات المفعّلة</div>
+                    <div id="kpiActiveAccounts" class="text-xl sm:text-3xl font-black text-emerald-300 mt-1">0</div>
+                </div>
+                <div class="glass rounded-2xl p-3 sm:p-4 border-amber-400/30">
+                    <div class="text-[11px] sm:text-xs font-bold text-slate-300" data-i18n="kpiTotalCoins">إجمالي الكوينات</div>
+                    <div id="kpiTotalCoins" class="text-xl sm:text-3xl font-black text-amber-300 mt-1">0</div>
+                </div>
+            </div>
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem(LANG_KEY, lang);
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+            <!-- Search & Filter Toolbar -->
+            <div class="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <input id="adminSearchInput" type="text" oninput="renderAdminScreen()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 focus:border-amber-300 outline-none text-white text-xs sm:text-sm" data-i18n-placeholder="phAdminSearch" placeholder="ابحث بالاسم أو اسم المستخدم أو رقم الموبايل...">
+                <select id="adminStatusFilter" onchange="renderAdminScreen()" class="px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 focus:border-amber-300 outline-none text-white text-xs sm:text-sm font-bold">
+                    <option value="all" data-i18n="filterAll">كل الحالات</option>
+                    <option value="active" data-i18n="statusActive">مفعّل</option>
+                    <option value="pending" data-i18n="statusPending">معلّق</option>
+                    <option value="guest" data-i18n="statusGuest">ضيف</option>
+                </select>
+            </div>
 
-      document.querySelectorAll(".lang-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.lang === lang);
-      });
+            <!-- Accounts Table -->
+            <div class="flex-1 min-h-0 glass rounded-2xl border-white/10 overflow-hidden flex flex-col">
+                <div class="overflow-auto no-scroll flex-1">
+                    <table class="w-full text-start border-collapse text-xs sm:text-sm">
+                        <thead class="sticky top-0 bg-slate-900/95 z-10">
+                            <tr class="text-slate-300 border-b border-white/15">
+                                <th class="py-2.5 px-3 text-start" data-i18n="colName">الاسم</th>
+                                <th class="py-2.5 px-3 text-start" data-i18n="colUser">اليوزر</th>
+                                <th class="py-2.5 px-3 text-start" data-i18n="colPhone">الموبايل</th>
+                                <th class="py-2.5 px-3 text-start" data-i18n="colStatus">الحالة</th>
+                                <th class="py-2.5 px-3 text-end" data-i18n="colCoins">الكوينات</th>
+                                <th class="py-2.5 px-3 text-end" data-i18n="colAction">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminScreenTableBody" class="divide-y divide-white/10"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
+    <!-- ==================== 3. PURCHASE CONFIRMATION MODAL ==================== -->
+    <div id="buyModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass w-full max-w-sm rounded-3xl p-5 text-center shadow-2xl border-amber-400/40">
+            <div class="text-4xl mb-2">🪙</div>
+            <h3 class="text-lg font-black text-white mb-1" data-i18n="confirmBuyTitle">تأكيد الشراء</h3>
+            <p id="buyModalText" class="text-sm text-slate-200 mb-5"></p>
+            <div class="flex gap-2.5">
+                <button type="button" onclick="confirmPurchase()" class="btn-press flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-black text-sm" data-i18n="confirmBtn">تم / تأكيد</button>
+                <button type="button" onclick="closeBuyModal()" class="btn-press flex-1 py-2.5 rounded-xl bg-slate-700 text-white font-bold text-sm" data-i18n="cancelBtn">إلغاء</button>
+            </div>
+        </div>
+    </div>
 
-      updateAuthTexts();
-      updateSoundBtn();
-      renderOptions();
-      drawPreview();
-      if (isOwnerMode) renderOwnerTable();
-    }
+    <!-- ==================== 3B. GUEST LOCK MODAL ==================== -->
+    <div id="guestLockModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass w-full max-w-sm rounded-3xl p-5 text-center shadow-2xl border-sky-400/40">
+            <div class="text-4xl mb-2">🔒</div>
+            <h3 class="text-lg font-black text-white mb-1" data-i18n="guestLockTitle">تسجيل الدخول مطلوب</h3>
+            <p class="text-sm text-slate-200 mb-5" data-i18n="guestLockMsg">وضع الضيف للمعاينة فقط. يجب إنشاء حساب أو تسجيل الدخول لبدء المباراة.</p>
+            <div class="flex gap-2.5">
+                <button type="button" onclick="goToFullAuthFromGuest()" class="btn-press flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-sm" data-i18n="goRegister">تسجيل / حساب جديد</button>
+                <button type="button" onclick="closeGuestLockModal()" class="btn-press flex-1 py-2.5 rounded-xl bg-slate-700 text-white font-bold text-sm" data-i18n="cancelBtn">إلغاء</button>
+            </div>
+        </div>
+    </div>
 
-    function getAccounts() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch (_) {
-        return [];
-      }
-    }
+    <!-- ==================== 4. MATCH HUD & CONTROLS ==================== -->
+    <div id="matchHud" class="hidden fixed inset-0 z-30 pointer-events-none flex flex-col justify-between p-2 sm:p-4">
+        <!-- Top Scoreboard -->
+        <div class="flex items-center justify-between w-full">
+            <div class="pointer-events-auto flex items-center gap-1.5">
+                <button type="button" onclick="exitMatchToHub()" class="btn-press glass px-2.5 py-1.5 rounded-xl text-xs font-bold text-white" data-i18n="exitMatch">↩ خروج</button>
+                <button type="button" onclick="toggleSound()" class="sound-btn btn-press glass px-2.5 py-1.5 rounded-xl text-xs font-bold"><span class="sound-icon">🔊</span></button>
+            </div>
 
-    function saveAccounts(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    }
+            <div class="glass px-3 sm:px-5 py-1.5 rounded-2xl flex items-center gap-3 sm:gap-5 shadow-xl border-white/20">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span id="hudPlayerScore" class="font-black text-lg sm:text-2xl text-white">0</span>
+                </div>
+                <div class="flex flex-col items-center leading-none">
+                    <span id="hudTimer" class="font-black text-sm sm:text-lg text-amber-300">60</span>
+                    <span id="hudDiffBadge" class="text-[9px] text-slate-300 font-bold"></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span id="hudBotScore" class="font-black text-lg sm:text-2xl text-white">0</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                </div>
+            </div>
 
-    function saveCurrentUser() {
-      if (!currentUser || isOwnerMode) return;
-      const list = getAccounts();
-      const idx = list.findIndex((u) => u.id === currentUser.id);
-      if (idx !== -1) {
-        list[idx] = currentUser;
-        saveAccounts(list);
-      }
-      document.getElementById("coinCount").textContent = currentUser.coins;
-    }
+            <div class="glass px-2.5 py-1.5 rounded-xl flex items-center gap-1 border-amber-400/40">
+                <span>🪙</span>
+                <span id="hudCoins" class="font-black text-xs sm:text-sm text-amber-300">0</span>
+            </div>
+        </div>
 
-    function togglePassword(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      const isPass = inp.type === "password";
-      inp.type = isPass ? "text" : "password";
-      btn.textContent = isPass ? "🙈" : "👁️";
-    }
+        <!-- Floating Commentary Popup -->
+        <div id="commentaryBox" class="hidden fixed top-1/3 left-1/2 pointer-events-none z-40">
+            <div id="commentaryText" class="px-6 py-2 rounded-full font-black text-xl sm:text-3xl text-slate-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 border-2 border-white shadow-2xl whitespace-nowrap"></div>
+        </div>
 
-    function toggleAuthMode() {
-      isRegisterMode = !isRegisterMode;
-      document.getElementById("authError").classList.add("hidden");
-      document.getElementById("loginForm").classList.toggle("hidden", isRegisterMode);
-      document.getElementById("registerForm").classList.toggle("hidden", !isRegisterMode);
-      updateAuthTexts();
-    }
+        <!-- Yellow / Red Card Overlay -->
+        <div id="cardOverlay" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-40 card-anim flex flex-col items-center">
+            <div id="cardRect" class="w-16 h-24 sm:w-20 sm:h-28 rounded-xl shadow-2xl border-4 border-white"></div>
+            <div id="cardLabel" class="mt-2 px-4 py-1 rounded-full bg-slate-950/90 text-white font-black text-sm sm:text-base border border-white/20"></div>
+        </div>
 
-    function updateAuthTexts() {
-      const t = I18N[currentLang];
-      document.getElementById("authTitle").textContent = isRegisterMode ? t.registerTitle : t.loginTitle;
-      document.getElementById("authSub").textContent = isRegisterMode ? t.registerSub : t.loginSub;
-      document.getElementById("authSwitchBtn").textContent = isRegisterMode ? t.haveAccountPrompt : t.noAccountPrompt;
-    }
+        <!-- Bottom Touch Controls (STRICTLY LTR: Left is Left, Right is Right) -->
+        <div class="controls-ltr flex items-end justify-between w-full px-1 sm:px-6 pb-1 sm:pb-3">
+            <div class="pointer-events-auto flex items-center gap-2.5 sm:gap-4">
+                <button id="ctrlLeft" type="button" class="btn-press pad-btn w-14 h-14 sm:w-20 sm:h-20 flex flex-col items-center justify-center text-slate-400">
+                    <span class="text-2xl sm:text-4xl leading-none font-black">←</span>
+                    <span class="text-[10px] sm:text-xs font-bold tracking-wide text-slate-400 mt-0.5" data-i18n="left">يسار</span>
+                </button>
+                <button id="ctrlRight" type="button" class="btn-press pad-btn w-14 h-14 sm:w-20 sm:h-20 flex flex-col items-center justify-center text-slate-400">
+                    <span class="text-2xl sm:text-4xl leading-none font-black">→</span>
+                    <span class="text-[10px] sm:text-xs font-bold tracking-wide text-slate-400 mt-0.5" data-i18n="right">يمين</span>
+                </button>
+            </div>
 
-    function showAuthError(msg) {
-      const el = document.getElementById("authError");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
+            <div class="pointer-events-auto flex items-center gap-2.5 sm:gap-4">
+                <button id="ctrlJump" type="button" class="btn-press pad-action-jump w-14 h-14 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center text-slate-400">
+                    <span class="text-2xl sm:text-4xl leading-none font-black">↑</span>
+                    <span class="text-[10px] sm:text-xs font-bold tracking-wide text-slate-400" data-i18n="jump">نط</span>
+                </button>
+                <button id="ctrlKick" type="button" class="btn-press pad-action-kick w-16 h-16 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center text-slate-400">
+                    <span class="text-2xl sm:text-4xl leading-none font-black">◎</span>
+                    <span class="text-[11px] sm:text-sm font-bold tracking-wide text-slate-400" data-i18n="kick">شوط</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
-    function handleLogin(e) {
-      e.preventDefault();
-      const identityRaw = document.getElementById("loginIdentity").value.trim();
-      const password = document.getElementById("loginPassword").value;
+    <!-- ==================== 5. MATCH RESULT OVERLAY ==================== -->
+    <div id="resultModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border-emerald-400/40">
+            <div id="resultIcon" class="text-5xl mb-2">🏆</div>
+            <h2 id="resultTitle" class="text-2xl font-black text-white mb-1"></h2>
+            <div id="resultScore" class="text-4xl font-black text-amber-300 my-2">0 - 0</div>
+            <p id="resultReward" class="text-sm font-bold text-emerald-300 mb-5"></p>
+            <div class="flex flex-col gap-2">
+                <button type="button" onclick="startMatch()" class="btn-press w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black text-base" data-i18n="playAgain">العب مرة أخرى</button>
+                <button type="button" onclick="exitMatchToHub()" class="btn-press w-full py-2.5 rounded-xl bg-slate-700 text-white font-bold text-sm" data-i18n="backToHub">العودة للساحة</button>
+            </div>
+        </div>
+    </div>
 
-      if (identityRaw === OWNER_USER && password === OWNER_PASS) {
-        isOwnerMode = true;
-        currentUser = { name: OWNER_USER };
-        document.getElementById("authError").classList.add("hidden");
-        showScreen("ownerScreen");
-        document.getElementById("hudCoins").classList.add("hidden");
-        document.getElementById("hudUser").classList.remove("hidden");
-        document.getElementById("currentUserLabel").textContent = OWNER_USER;
-        renderOwnerTable();
-        return;
-      }
+    <script>
+        // ============================================================
+        // 1. TRANSLATIONS (AR / EN / FR) - 100% UI COVERAGE
+        // ============================================================
+        const I18N = {
+            ar: {
+                appTitle: 'KoraClash',
+                loginSubtitle: 'سجّل دخولك وابدأ التحدي',
+                signupSubtitle: 'أنشئ حسابك الجديد الآن',
+                labelName: 'الاسم',
+                phName: 'اكتب اسمك',
+                labelUsername: 'اسم المستخدم (اختياري)',
+                phUsername: 'مثال: ahmed_10',
+                labelPhone: 'رقم الموبايل',
+                phPhone: 'مثال: 01012345678',
+                labelLoginId: 'رقم الموبايل أو الاسم أو اسم المستخدم',
+                phLoginId: 'رقم الموبايل أو الاسم أو اسم المستخدم',
+                labelPass: 'كلمة المرور',
+                phPass: '••••••••',
+                enterArena: 'ابدأ التحدي',
+                createAccount: 'إنشاء حساب والدخول',
+                noAccount: 'ليس لديك حساب؟ يمكنك الآن إضافة حساب جديد',
+                haveAccount: 'لديك حساب بالفعل؟ تسجيل الدخول',
+                errPhoneReq: 'يجب عليك إضافة رقم الموبايل!',
+                errPhoneDup: 'رقم الموبايل مسجل بالفعل في حساب آخر!',
+                errInvalid: 'البيانات أو كلمة المرور غير صحيحة!',
+                errNameReq: 'يرجى إدخال الاسم!',
+                logout: 'خروج',
+                livePreview: 'معاينة حية',
+                difficulty: 'الصعوبة',
+                easy: 'سهل',
+                medium: 'متوسط',
+                hard: 'صعب',
+                duration: 'الوقت',
+                startMatch: 'ابدأ المباراة',
+                tabBody: 'الجسم والوجه',
+                tabKit: 'الطقم والملابس',
+                tabBall: 'الكورة',
+                tabStadium: 'الملعب والجون',
+                equipped: 'مُفعّل',
+                equip: 'تجهيز',
+                confirmBuyTitle: 'تأكيد الشراء',
+                confirmBuyMsg: 'سيتم خصم {price} كوين من حسابك لشراء ({item}). هل أنت متأكد؟',
+                notEnoughCoins: 'ليس لديك كوينز كافية!',
+                confirmBtn: 'تم / تأكيد',
+                cancelBtn: 'إلغاء',
+                guestPlay: 'دخول سريع كضيف',
+                exitMatch: '↩ خروج',
+                left: 'يسار',
+                right: 'يمين',
+                jump: 'نط',
+                kick: 'شوط',
+                playAgain: 'العب مرة أخرى',
+                backToHub: 'العودة للساحة',
+                winTitle: 'مبروك الفوز! 🏆',
+                loseTitle: 'حظ أوفر المرة القادمة!',
+                drawTitle: 'تعادل مثير! 🤝',
+                rewardMsg: 'حصلت على +{coins} كوين!',
+                yellowCard: 'كارت أصفر! إنذار',
+                redCard: 'كارت أحمر! طرد مؤقت',
+                goalComments: ['يلا! هدف عالمي! ⚽🔥', 'يا إلهي! هدف خيالي!', 'يا سلام على الجون!'],
+                saveComments: ['إنقاذ رائع! 🧤', 'يا الله! تصدي خارق!'],
+                coinPicked: '+15 كوين! 🪙',
+                refImage: 'صورة مرجع',
+                adminPanel: 'لوحة الأدمن',
+                colName: 'الاسم',
+                colUser: 'اليوزر',
+                colPhone: 'الموبايل',
+                colCoins: 'الكوينات',
+                roleAdmin: 'أدمن',
+                roleGuest: 'ضيف',
+                adminOverviewTitle: 'نظرة عامة على الحسابات (الأدمن)',
+                kpiTotalAccounts: 'إجمالي الحسابات',
+                kpiActiveAccounts: 'الحسابات المفعّلة',
+                kpiTotalCoins: 'إجمالي الكوينات',
+                phAdminSearch: 'ابحث بالاسم أو اسم المستخدم أو رقم الموبايل...',
+                filterAll: 'كل الحالات',
+                statusActive: 'مفعّل',
+                statusPending: 'معلّق',
+                statusGuest: 'ضيف',
+                colStatus: 'الحالة',
+                colAction: 'إجراء',
+                toggleActivate: 'تفعيل',
+                toggleDeactivate: 'إلغاء التفعيل',
+                noAccountsMatch: 'لا توجد حسابات مطابقة للبحث.',
+                guestLockTitle: 'تسجيل الدخول مطلوب',
+                guestLockMsg: 'وضع الضيف للمعاينة فقط. يجب إنشاء حساب أو تسجيل الدخول لبدء المباراة.',
+                goRegister: 'تسجيل / حساب جديد'
+            },
+            en: {
+                appTitle: 'KoraClash',
+                loginSubtitle: 'Sign in and start the challenge',
+                signupSubtitle: 'Create your new account now',
+                labelName: 'Name',
+                phName: 'Enter your name',
+                labelUsername: 'Username (optional)',
+                phUsername: 'e.g. ahmed_10',
+                labelPhone: 'Mobile Number',
+                phPhone: 'e.g. 01012345678',
+                labelLoginId: 'Mobile, Name, or Username',
+                phLoginId: 'Mobile, Name, or Username',
+                labelPass: 'Password',
+                phPass: '••••••••',
+                enterArena: 'Start the Challenge',
+                createAccount: 'Create Account & Play',
+                noAccount: "Don't have an account? Create one now",
+                haveAccount: 'Already have an account? Sign In',
+                errPhoneReq: 'Mobile number is required!',
+                errPhoneDup: 'This mobile number is already registered!',
+                errInvalid: 'Invalid credentials or password!',
+                errNameReq: 'Please enter your name!',
+                logout: 'Logout',
+                livePreview: 'Live Preview',
+                difficulty: 'Difficulty',
+                easy: 'Easy',
+                medium: 'Med',
+                hard: 'Hard',
+                duration: 'Time',
+                startMatch: 'Start Match',
+                tabBody: 'Body & Face',
+                tabKit: 'Kit & Gear',
+                tabBall: 'Ball',
+                tabStadium: 'Stadium & Goal',
+                equipped: 'Active',
+                equip: 'Equip',
+                confirmBuyTitle: 'Confirm Purchase',
+                confirmBuyMsg: '{price} coins will be deducted from your account for ({item}). Confirm?',
+                notEnoughCoins: 'Not enough coins!',
+                confirmBtn: 'Confirm',
+                cancelBtn: 'Cancel',
+                guestPlay: 'Quick Guest Play',
+                exitMatch: '↩ Exit',
+                left: 'Left',
+                right: 'Right',
+                jump: 'Jump',
+                kick: 'Kick',
+                playAgain: 'Play Again',
+                backToHub: 'Back to Hub',
+                winTitle: 'You Won! 🏆',
+                loseTitle: 'Better Luck Next Time!',
+                drawTitle: 'Exciting Draw! 🤝',
+                rewardMsg: 'You earned +{coins} coins!',
+                yellowCard: 'Yellow Card! Warning',
+                redCard: 'Red Card! Time Penalty',
+                goalComments: ['Yalla! World Class Goal! ⚽🔥', 'Oh My God! Unbelievable!', 'What a Strike!'],
+                saveComments: ['Amazing Save! 🧤', 'Super Reflexes!'],
+                coinPicked: '+15 Coins! 🪙',
+                refImage: 'Ref Image',
+                adminPanel: 'Admin Panel',
+                colName: 'Name',
+                colUser: 'Username',
+                colPhone: 'Mobile',
+                colCoins: 'Coins',
+                roleAdmin: 'Admin',
+                roleGuest: 'Guest',
+                adminOverviewTitle: 'Admin Accounts Overview',
+                kpiTotalAccounts: 'Total Accounts',
+                kpiActiveAccounts: 'Active Accounts',
+                kpiTotalCoins: 'Total Coins',
+                phAdminSearch: 'Search by name, username, or mobile...',
+                filterAll: 'All Statuses',
+                statusActive: 'Active',
+                statusPending: 'Pending',
+                statusGuest: 'Guest',
+                colStatus: 'Status',
+                colAction: 'Action',
+                toggleActivate: 'Activate',
+                toggleDeactivate: 'Deactivate',
+                noAccountsMatch: 'No matching accounts found.',
+                guestLockTitle: 'Login Required',
+                guestLockMsg: 'Guest mode is for preview only. Please register or log in to start a match.',
+                goRegister: 'Register / Login'
+            },
+            fr: {
+                appTitle: 'KoraClash',
+                loginSubtitle: 'Connectez-vous pour jouer',
+                signupSubtitle: 'Créez votre nouveau compte',
+                labelName: 'Nom',
+                phName: 'Entrez votre nom',
+                labelUsername: "Nom d'utilisateur (optionnel)",
+                phUsername: 'ex: ahmed_10',
+                labelPhone: 'Numéro de mobile',
+                phPhone: 'ex: 01012345678',
+                labelLoginId: "Mobile, Nom ou Nom d'utilisateur",
+                phLoginId: "Mobile, Nom ou Nom d'utilisateur",
+                labelPass: 'Mot de passe',
+                phPass: '••••••••',
+                enterArena: 'Lancer le défi',
+                createAccount: 'Créer et Jouer',
+                noAccount: "Pas de compte ? Créez-en un maintenant",
+                haveAccount: 'Déjà un compte ? Se connecter',
+                errPhoneReq: 'Le numéro de mobile est requis !',
+                errPhoneDup: 'Ce numéro est déjà enregistré !',
+                errInvalid: 'Identifiants ou mot de passe incorrects !',
+                errNameReq: 'Veuillez entrer votre nom !',
+                logout: 'Quitter',
+                livePreview: 'Aperçu en direct',
+                difficulty: 'Difficulté',
+                easy: 'Facile',
+                medium: 'Moyen',
+                hard: 'Dur',
+                duration: 'Temps',
+                startMatch: 'Commencer',
+                tabBody: 'Corps & Visage',
+                tabKit: 'Tenue & Équip.',
+                tabBall: 'Ballon',
+                tabStadium: 'Stade & But',
+                equipped: 'Actif',
+                equip: 'Équiper',
+                confirmBuyTitle: 'Confirmer l’achat',
+                confirmBuyMsg: '{price} pièces seront déduites pour ({item}). Confirmer ?',
+                notEnoughCoins: 'Pas assez de pièces !',
+                confirmBtn: 'Confirmer',
+                cancelBtn: 'Annuler',
+                guestPlay: 'Essai Rapide (Invité)',
+                exitMatch: '↩ Quitter',
+                left: 'Gauche',
+                right: 'Droite',
+                jump: 'Saut',
+                kick: 'Tir',
+                playAgain: 'Rejouer',
+                backToHub: 'Retour',
+                winTitle: 'Victoire ! 🏆',
+                loseTitle: 'Dommage, réessayez !',
+                drawTitle: 'Match Nul ! 🤝',
+                rewardMsg: 'Vous gagnez +{coins} pièces !',
+                yellowCard: 'Carton Jaune !',
+                redCard: 'Carton Rouge !',
+                goalComments: ['Allez ! But Incroyable ! ⚽🔥', 'Oh Mon Dieu ! Magnifique !', 'Quelle Frappe !'],
+                saveComments: ['Arrêt Superbe ! 🧤', 'Quel Réflexe !'],
+                coinPicked: '+15 Pièces ! 🪙',
+                refImage: 'Référence',
+                adminPanel: 'Panneau Admin',
+                colName: 'Nom',
+                colUser: 'Pseudo',
+                colPhone: 'Mobile',
+                colCoins: 'Pièces',
+                roleAdmin: 'Admin',
+                roleGuest: 'Invité',
+                adminOverviewTitle: 'Aperçu des Comptes (Admin)',
+                kpiTotalAccounts: 'Total Comptes',
+                kpiActiveAccounts: 'Comptes Actifs',
+                kpiTotalCoins: 'Total Pièces',
+                phAdminSearch: 'Rechercher par nom, pseudo ou mobile...',
+                filterAll: 'Tous les statuts',
+                statusActive: 'Actif',
+                statusPending: 'En attente',
+                statusGuest: 'Invité',
+                colStatus: 'Statut',
+                colAction: 'Action',
+                toggleActivate: 'Activer',
+                toggleDeactivate: 'Désactiver',
+                noAccountsMatch: 'Aucun compte correspondant.',
+                guestLockTitle: 'Connexion Requise',
+                guestLockMsg: 'Le mode invité est réservé à l’aperçu. Connectez-vous pour lancer un match.',
+                goRegister: 'Inscription / Connexion'
+            }
+        };
 
-      const idLower = identityRaw.toLowerCase();
-      const found = getAccounts().find(
-        (u) => (u.name.toLowerCase() === idLower || u.phone === identityRaw) && u.password === password
-      );
+        let currentLang = 'ar';
+        try { currentLang = localStorage.getItem('ca_lang') || 'ar'; } catch {}
+        function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || key; }
 
-      if (!found) {
-        showAuthError(I18N[currentLang].invalidLogin);
-        return;
-      }
+        function setLanguage(lang) {
+            currentLang = lang;
+            try { localStorage.setItem('ca_lang', lang); } catch {}
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            const mobileLangBtn = document.getElementById('mobileLangBtn');
+            if (mobileLangBtn) mobileLangBtn.textContent = lang.toUpperCase();
 
-      loginAsPlayer(found);
-    }
-
-    function handleRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const phone = document.getElementById("regPhone").value.trim();
-      const password = document.getElementById("regPassword").value;
-
-      if (!name || !phone || !password) return;
-
-      const list = getAccounts();
-      const exists = list.some(
-        (u) => u.name.toLowerCase() === name.toLowerCase() || u.phone === phone
-      );
-      if (exists) {
-        showAuthError(I18N[currentLang].duplicateAccount);
-        return;
-      }
-
-      const newUser = {
-        id: "u_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        name,
-        phone,
-        password,
-        coins: 50,
-        stats: { matches: 0, wins: 0, goals: 0 },
-        customization: {
-          ball: "classic",
-          face: "f1",
-          eyes: "normal",
-          kit: "red",
-          glasses: "none",
-          badge: "none"
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                const active = b.dataset.lang === lang;
+                b.className = `lang-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition ${active ? 'bg-emerald-500 text-white shadow' : 'text-slate-300 hover:text-white'}`;
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.textContent = t(el.dataset.i18n);
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                el.placeholder = t(el.dataset.i18nPlaceholder);
+            });
+            updateAuthUI();
+            if (currentUser && isAdminUser(currentUser) && !document.getElementById('adminScreen').classList.contains('hidden')) {
+                renderAdminScreen();
+            } else if (currentUser && !document.getElementById('hubScreen').classList.contains('hidden')) {
+                renderHubTab();
+            }
+            playSound('click');
         }
-      };
-
-      list.push(newUser);
-      saveAccounts(list);
-      loginAsPlayer(newUser);
-    }
-
-    function loginAsPlayer(user) {
-      isOwnerMode = false;
-      currentUser = user;
-      document.getElementById("authError").classList.add("hidden");
-      document.getElementById("hudCoins").classList.remove("hidden");
-      document.getElementById("hudUser").classList.remove("hidden");
-      document.getElementById("coinCount").textContent = user.coins;
-      document.getElementById("currentUserLabel").textContent = user.name;
-      showScreen("lobbyScreen");
-      renderOptions();
-      drawPreview();
-    }
-
-    function logout() {
-      stopMatchLoop();
-      currentUser = null;
-      isOwnerMode = false;
-      document.getElementById("loginForm").reset();
-      document.getElementById("registerForm").reset();
-      document.getElementById("hudCoins").classList.add("hidden");
-      document.getElementById("hudUser").classList.add("hidden");
-      showScreen("authScreen");
-    }
-
-    function showScreen(id) {
-      ["authScreen", "lobbyScreen", "gameScreen", "ownerScreen"].forEach((s) => {
-        document.getElementById(s).classList.toggle("hidden", s !== id);
-      });
-    }
-
-    function renderOwnerTable() {
-      const list = getAccounts();
-      document.getElementById("ownerTotalCount").textContent = list.length;
-      const tbody = document.getElementById("ownerAccountsBody");
-      tbody.innerHTML = list
-        .map(
-          (u) => `
-          <tr>
-            <td>${escapeHtml(u.name)}</td>
-            <td>${escapeHtml(u.phone)}</td>
-            <td>${u.coins}</td>
-            <td>${u.stats?.matches ?? 0}</td>
-            <td>${u.stats?.wins ?? 0}</td>
-            <td>${u.stats?.goals ?? 0}</td>
-          </tr>
-        `
-        )
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[m]));
-    }
-
-    // Tabs & Options
-    function selectTab(tab) {
-      activeTab = tab;
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
-      renderOptions();
-    }
-
-    function renderOptions() {
-      if (!currentUser || !currentUser.customization) return;
-      const grid = document.getElementById("optionsGrid");
-      const items = CATALOG[activeTab] || [];
-      const selectedVal = currentUser.customization[activeTab];
-
-      grid.innerHTML = items
-        .map((item) => {
-          const isSel = item.id === selectedVal;
-          let visualHtml = "";
-          if (item.colors) {
-            visualHtml = `<div class="swatch-row"><span class="swatch" style="background:${item.colors[0]}"></span><span class="swatch" style="background:${item.colors[1]}"></span></div>`;
-          } else if (item.skin) {
-            visualHtml = `<div class="swatch-row"><span class="swatch" style="background:${item.skin}"></span><span class="swatch" style="background:${item.hair}"></span></div>`;
-          } else if (item.main) {
-            visualHtml = `<div class="swatch-row"><span class="swatch" style="background:${item.main}"></span><span class="swatch" style="background:${item.trim}"></span></div>`;
-          } else if (item.symbol) {
-            visualHtml = `<div style="font-size:1.35rem;margin-bottom:4px;">${item.symbol}</div>`;
-          }
-          return `
-            <button type="button" class="option-card ${isSel ? "selected" : ""}" onclick="chooseOption('${activeTab}', '${item.id}')">
-              ${visualHtml}
-              <div class="option-name">${item.name[currentLang] || item.name.en}</div>
-            </button>
-          `;
-        })
-        .join("");
-    }
-
-    function chooseOption(tab, id) {
-      if (!currentUser) return;
-      currentUser.customization[tab] = id;
-      saveCurrentUser();
-      playTone(620, 0.08, "triangle", 0.06);
-      renderOptions();
-      drawPreview();
-    }
-
-    // Character & Ball Drawing Helpers
-    function getItemById(cat, id) {
-      const arr = CATALOG[cat] || [];
-      return arr.find((x) => x.id === id) || arr[0];
-    }
-
-    function drawBallShape(ctx, x, y, r, ballId, angle = 0) {
-      const ball = getItemById("ball", ballId);
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-
-      const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
-      grad.addColorStop(0, ball.colors[0]);
-      grad.addColorStop(1, ball.colors[1]);
-
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = "rgba(255,255,255,0.45)";
-      ctx.stroke();
-
-      // Pentagon / pattern detail
-      ctx.fillStyle = ball.colors[1];
-      ctx.beginPath();
-      for (let i = 0; i < 5; i++) {
-        const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
-        const px = Math.cos(a) * (r * 0.38);
-        const py = Math.sin(a) * (r * 0.38);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function drawPlayerCharacter(ctx, x, y, r, cust, facing = 1, stunTimer = 0) {
-      const face = getItemById("face", cust.face);
-      const kit = getItemById("kit", cust.kit);
-
-      ctx.save();
-      ctx.translate(x, y);
-      if (stunTimer > 0) ctx.globalAlpha = 0.65;
-
-      // Kit shoulders / body base
-      ctx.fillStyle = kit.main;
-      ctx.beginPath();
-      ctx.roundRect(-r * 0.72, r * 0.52, r * 1.44, r * 0.55, 8);
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = kit.trim;
-      ctx.stroke();
-
-      // Head circle
-      ctx.fillStyle = face.skin;
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#0f172a";
-      ctx.stroke();
-
-      // Hair cap
-      ctx.fillStyle = face.hair;
-      ctx.beginPath();
-      ctx.arc(0, -r * 0.22, r * 0.98, Math.PI * 1.05, Math.PI * 1.95);
-      ctx.fill();
-
-      // Eyes
-      const eyeOffsetX = facing * (r * 0.26);
-      const eyeY = -r * 0.04;
-      [-1, 1].forEach((side) => {
-        const ex = side * (r * 0.34) + eyeOffsetX * 0.35;
-        ctx.fillStyle = cust.eyes === "cyber" ? "#00f5a0" : "#ffffff";
-        ctx.beginPath();
-        ctx.ellipse(ex, eyeY, r * 0.18, cust.eyes === "sharp" ? r * 0.11 : r * 0.17, side * -0.15, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (cust.eyes !== "happy") {
-          ctx.fillStyle = cust.eyes === "cyber" ? "#042f2e" : "#0f172a";
-          ctx.beginPath();
-          ctx.arc(ex + facing * 2, eyeY, r * 0.08, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-
-      // Glasses
-      if (cust.glasses && cust.glasses !== "none") {
-        ctx.lineWidth = 2.5;
-        if (cust.glasses === "sun") {
-          ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-          ctx.strokeStyle = "#ffd13b";
-          ctx.fillRect(-r * 0.65, eyeY - r * 0.18, r * 0.56, r * 0.34);
-          ctx.fillRect(r * 0.09, eyeY - r * 0.18, r * 0.56, r * 0.34);
-          ctx.strokeRect(-r * 0.65, eyeY - r * 0.18, r * 0.56, r * 0.34);
-          ctx.strokeRect(r * 0.09, eyeY - r * 0.18, r * 0.56, r * 0.34);
-        } else if (cust.glasses === "sport") {
-          ctx.fillStyle = "rgba(0, 217, 245, 0.35)";
-          ctx.strokeStyle = "#00d9f5";
-          ctx.beginPath();
-          ctx.roundRect(-r * 0.72, eyeY - r * 0.18, r * 1.44, r * 0.34, 6);
-          ctx.fill();
-          ctx.stroke();
-        } else if (cust.glasses === "neon") {
-          ctx.strokeStyle = "#ff3b5c";
-          ctx.strokeRect(-r * 0.64, eyeY - r * 0.16, r * 0.52, r * 0.3);
-          ctx.strokeRect(r * 0.12, eyeY - r * 0.16, r * 0.52, r * 0.3);
-        }
-      }
-
-      // Badge above head
-      if (cust.badge && cust.badge !== "none") {
-        const bItem = getItemById("badge", cust.badge);
-        ctx.font = `${Math.round(r * 0.58)}px sans-serif`;
-        ctx.textAlign = "center";
-        ctx.fillText(bItem.symbol, 0, -r * 1.18);
-      }
-
-      ctx.restore();
-    }
-
-    function drawPreview() {
-      const canvas = document.getElementById("previewCanvas");
-      if (!canvas || !currentUser) return;
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Mini pitch floor
-      ctx.fillStyle = "#14532d";
-      ctx.fillRect(0, 178, canvas.width, 42);
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.fillRect(0, 178, canvas.width, 3);
-
-      drawPlayerCharacter(ctx, 98, 124, 38, currentUser.customization, 1, 0);
-      drawBallShape(ctx, 182, 158, 20, currentUser.customization.ball, 0);
-    }
-
-    // Difficulty & Match
-    function openDifficultyModal() {
-      document.getElementById("difficultyModal").classList.remove("hidden");
-    }
-
-    function closeDifficultyModal() {
-      document.getElementById("difficultyModal").classList.add("hidden");
-    }
-
-    function startMatch(level) {
-      difficulty = level;
-      closeDifficultyModal();
-      showScreen("gameScreen");
-
-      document.getElementById("hudPlayerName").textContent = currentUser.name;
-      matchSeconds = 60;
-      matchFinished = false;
-      matchResultBanner = "";
-      activeEmoji = null;
-      document.getElementById("refereeBanner").classList.add("hidden");
-
-      const W = 960;
-      const H = 540;
-      const groundY = H - 72;
-
-      playerEntity = {
-        x: 240,
-        y: groundY - 34,
-        vx: 0,
-        vy: 0,
-        r: 34,
-        facing: 1,
-        score: 0,
-        fouls: 0,
-        stun: 0
-      };
-
-      aiEntity = {
-        x: W - 240,
-        y: groundY - 34,
-        vx: 0,
-        vy: 0,
-        r: 34,
-        facing: -1,
-        score: 0,
-        fouls: 0,
-        stun: 0
-      };
-
-      ballEntity = {
-        x: W / 2,
-        y: groundY - 120,
-        vx: 0,
-        vy: -2,
-        r: 20,
-        angle: 0
-      };
-
-      refEntity = {
-        x: W / 2,
-        y: 155,
-        dir: 1,
-        cooldown: 0
-      };
-
-      document.getElementById("playerScore").textContent = "0";
-      document.getElementById("aiScore").textContent = "0";
-      document.getElementById("matchTimer").textContent = String(matchSeconds);
-
-      matchActive = true;
-      playTone(520, 0.18, "triangle", 0.08);
-
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (!matchActive || matchFinished) return;
-        matchSeconds -= 1;
-        document.getElementById("matchTimer").textContent = String(Math.max(0, matchSeconds));
-        if (matchSeconds <= 0) {
-          finishMatch();
-        }
-      }, 1000);
-
-      stopMatchLoop();
-      animFrameId = requestAnimationFrame(gameLoop);
-    }
-
-    function stopMatchLoop() {
-      if (animFrameId) {
-        cancelAnimationFrame(animFrameId);
-        animFrameId = null;
-      }
-      clearInterval(timerInterval);
-    }
-
-    function abortToLobby() {
-      matchActive = false;
-      stopMatchLoop();
-      showScreen("lobbyScreen");
-      drawPreview();
-    }
-
-    function triggerEmoji(type) {
-      if (!matchActive || matchFinished) return;
-      const map = {
-        whoa: I18N[currentLang].emoWhoa,
-        fire: I18N[currentLang].emoFire,
-        golazo: I18N[currentLang].emoGolazo,
-        lol: I18N[currentLang].emoLol
-      };
-      activeEmoji = {
-        text: map[type] || "🔥",
-        expiresAt: performance.now() + 1800
-      };
-      playTone(740, 0.09, "sine", 0.06);
-    }
-
-    function showRefereeCard(isRed) {
-      const banner = document.getElementById("refereeBanner");
-      const colorBox = document.getElementById("refCardColor");
-      const textBox = document.getElementById("refCardText");
-      colorBox.style.background = isRed ? "#ff3b5c" : "#ffd13b";
-      textBox.textContent = isRed ? I18N[currentLang].redCardMsg : I18N[currentLang].yellowCardMsg;
-      banner.classList.remove("hidden");
-      playTone(isRed ? 240 : 440, 0.25, "sawtooth", 0.08);
-
-      clearTimeout(cardBannerTimeout);
-      cardBannerTimeout = setTimeout(() => {
-        banner.classList.add("hidden");
-      }, 2200);
-    }
-
-    function resetPositionsAfterGoal(scorerSide) {
-      const W = 960;
-      const H = 540;
-      const groundY = H - 72;
-      playerEntity.x = 240;
-      playerEntity.y = groundY - playerEntity.r;
-      playerEntity.vx = 0;
-      playerEntity.vy = 0;
-
-      aiEntity.x = W - 240;
-      aiEntity.y = groundY - aiEntity.r;
-      aiEntity.vx = 0;
-      aiEntity.vy = 0;
-
-      ballEntity.x = W / 2;
-      ballEntity.y = groundY - 140;
-      ballEntity.vx = scorerSide === "player" ? 4 : -4;
-      ballEntity.vy = -4;
-    }
-
-    function finishMatch() {
-      matchActive = false;
-      matchFinished = true;
-      stopMatchLoop();
-
-      let reward = 5;
-      let banner = I18N[currentLang].loseBanner;
-      let won = false;
-
-      if (playerEntity.score > aiEntity.score) {
-        reward = 25;
-        banner = I18N[currentLang].winBanner;
-        won = true;
-      } else if (playerEntity.score === aiEntity.score) {
-        reward = 10;
-        banner = I18N[currentLang].drawBanner;
-      }
-
-      matchResultBanner = banner;
-      currentUser.coins = (currentUser.coins || 0) + reward;
-      currentUser.stats.matches = (currentUser.stats.matches || 0) + 1;
-      currentUser.stats.goals = (currentUser.stats.goals || 0) + playerEntity.score;
-      if (won) currentUser.stats.wins = (currentUser.stats.wins || 0) + 1;
-      saveCurrentUser();
-
-      // Render final end-of-match overlay once
-      renderScene();
-    }
-
-    function gameLoop() {
-      if (!matchActive && !matchFinished) return;
-      if (matchActive) {
-        updatePhysics();
-      }
-      renderScene();
-      if (matchActive) {
-        animFrameId = requestAnimationFrame(gameLoop);
-      }
-    }
-
-    function updatePhysics() {
-      const W = 960;
-      const H = 540;
-      const groundY = H - 72;
-      const goalTopY = groundY - 145;
-      const goalDepth = 76;
-      const gravity = 0.62;
-
-      // Referee patrol
-      refEntity.x += refEntity.dir * 1.1;
-      if (refEntity.x > W * 0.65 || refEntity.x < W * 0.35) refEntity.dir *= -1;
-      if (refEntity.cooldown > 0) refEntity.cooldown -= 1 / 60;
-
-      // Player movement
-      if (playerEntity.stun > 0) {
-        playerEntity.stun -= 1 / 60;
-        playerEntity.vx *= 0.85;
-      } else {
-        const moveSpeed = 6.2;
-        if (keys.left) {
-          playerEntity.vx = -moveSpeed;
-          playerEntity.facing = -1;
-        } else if (keys.right) {
-          playerEntity.vx = moveSpeed;
-          playerEntity.facing = 1;
-        } else {
-          playerEntity.vx *= 0.78;
+        function cycleLanguage() {
+            const order = ['ar', 'en', 'fr'];
+            setLanguage(order[(order.indexOf(currentLang) + 1) % 3]);
         }
 
-        if (keys.jump && playerEntity.y >= groundY - playerEntity.r - 1) {
-          playerEntity.vy = -13.2;
-          playTone(360, 0.1, "sine", 0.06);
-        }
-      }
+        // ============================================================
+        // 2. REAL WEB AUDIO API SOUND SYNTHESIZER (SAFE WRAPPERS)
+        // ============================================================
+        let soundOn = true;
+        try { soundOn = localStorage.getItem('ca_sound') !== 'off'; } catch {}
+        let audioCtx = null;
 
-      // AI tuning by difficulty
-      const aiConfig = {
-        easy: { speed: 3.1, jumpProb: 0.012, kickRange: 64 },
-        medium: { speed: 4.7, jumpProb: 0.025, kickRange: 76 },
-        hard: { speed: 6.1, jumpProb: 0.042, kickRange: 92 }
-      }[difficulty] || { speed: 4.7, jumpProb: 0.025, kickRange: 76 };
-
-      if (aiEntity.stun > 0) {
-        aiEntity.stun -= 1 / 60;
-        aiEntity.vx *= 0.85;
-      } else {
-        const targetX = ballEntity.x > W * 0.55 ? ballEntity.x + 22 : W - 190;
-        const dx = targetX - aiEntity.x;
-        if (Math.abs(dx) > 10) {
-          aiEntity.vx = Math.sign(dx) * Math.min(aiConfig.speed, Math.abs(dx) * 0.14);
-          aiEntity.facing = ballEntity.x < aiEntity.x ? -1 : 1;
-        } else {
-          aiEntity.vx *= 0.78;
+        function ensureAudio() {
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            } catch {}
         }
 
-        if (
-          aiEntity.y >= groundY - aiEntity.r - 1 &&
-          ballEntity.y < groundY - 95 &&
-          Math.abs(ballEntity.x - aiEntity.x) < 120 &&
-          Math.random() < aiConfig.jumpProb
-        ) {
-          aiEntity.vy = -12.8;
+        function updateSoundIcons() {
+            document.querySelectorAll('.sound-icon').forEach(el => {
+                el.textContent = soundOn ? '🔊' : '🔇';
+            });
         }
-      }
-
-      // Apply gravity & bounds for players
-      [playerEntity, aiEntity].forEach((ent) => {
-        ent.vy += gravity;
-        ent.x += ent.vx;
-        ent.y += ent.vy;
-
-        if (ent.x < ent.r + 12) ent.x = ent.r + 12;
-        if (ent.x > W - ent.r - 12) ent.x = W - ent.r - 12;
-        if (ent.y > groundY - ent.r) {
-          ent.y = groundY - ent.r;
-          ent.vy = 0;
+        function toggleSound() {
+            soundOn = !soundOn;
+            try { localStorage.setItem('ca_sound', soundOn ? 'on' : 'off'); } catch {}
+            updateSoundIcons();
+            if (soundOn) { ensureAudio(); playSound('click'); }
         }
-      });
 
-      // Player-AI collision & foul check
-      const pdx = aiEntity.x - playerEntity.x;
-      const pdy = aiEntity.y - playerEntity.y;
-      const pDist = Math.hypot(pdx, pdy);
-      const minPDist = playerEntity.r + aiEntity.r;
-      if (pDist > 0 && pDist < minPDist) {
-        const nx = pdx / pDist;
-        const ny = pdy / pDist;
-        const overlap = minPDist - pDist;
-        playerEntity.x -= nx * overlap * 0.5;
-        aiEntity.x += nx * overlap * 0.5;
+        function playSound(type) {
+            if (!soundOn) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
 
-        const impactSpeed = Math.hypot(playerEntity.vx - aiEntity.vx, playerEntity.vy - aiEntity.vy);
-        if (impactSpeed > 11.5 && refEntity.cooldown <= 0 && keys.kick) {
-          playerEntity.fouls += 1;
-          refEntity.cooldown = 3.2;
-          const isRed = playerEntity.fouls >= 2;
-          showRefereeCard(isRed);
-          if (isRed) {
-            playerEntity.stun = 2.0;
-            playerEntity.fouls = 0;
-          }
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(620, now);
+                    osc.frequency.exponentialRampToValueAtTime(340, now + 0.05);
+                    g.gain.setValueAtTime(0.08, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.connect(g); g.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + 0.05);
+                } else if (type === 'kick') {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+                    g.gain.setValueAtTime(0.32, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.connect(g); g.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + 0.15);
+                } else if (type === 'jump') {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(520, now + 0.12);
+                    g.gain.setValueAtTime(0.12, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+                    osc.connect(g); g.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + 0.13);
+                } else if (type === 'whistle') {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(2700, now);
+                    osc.frequency.setValueAtTime(2950, now + 0.05);
+                    osc.frequency.setValueAtTime(2700, now + 0.1);
+                    g.gain.setValueAtTime(0.14, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.connect(g); g.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + 0.33);
+                } else if (type === 'coin') {
+                    [987, 1318].forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.07);
+                        g.gain.setValueAtTime(0.14, now + i * 0.07);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.16);
+                        osc.connect(g); g.connect(audioCtx.destination);
+                        osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.17);
+                    });
+                } else if (type === 'goal') {
+                    const bufferSize = audioCtx.sampleRate * 0.9;
+                    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.25;
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = buffer;
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 900;
+                    const g = audioCtx.createGain();
+                    g.gain.setValueAtTime(0.01, now);
+                    g.gain.linearRampToValueAtTime(0.28, now + 0.12);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+                    noise.connect(filter); filter.connect(g); g.connect(audioCtx.destination);
+                    noise.start(now);
+                } else if (type === 'card') {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(175, now + 0.12);
+                    g.gain.setValueAtTime(0.15, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.connect(g); g.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + 0.36);
+                }
+            } catch {}
         }
-      }
 
-      // Ball physics
-      ballEntity.vy += gravity * 0.78;
-      ballEntity.vx *= 0.992;
-      ballEntity.x += ballEntity.vx;
-      ballEntity.y += ballEntity.vy;
-      ballEntity.angle += ballEntity.vx * 0.035;
+        // ============================================================
+        // 3. SHOP CATALOG & CUSTOMIZATION DATA
+        // ============================================================
+        const CATALOG = {
+            body: [
+                { id: 'skin_light', cat: 'skin', price: 0, val: '#f5cba7', icon: '🏻', name: { ar: 'بشرة فاتحة', en: 'Light Skin', fr: 'Peau Claire' } },
+                { id: 'skin_tan', cat: 'skin', price: 0, val: '#e0ac69', icon: '🏽', name: { ar: 'بشرة قمحية', en: 'Tan Skin', fr: 'Peau Mate' } },
+                { id: 'skin_brown', cat: 'skin', price: 0, val: '#a86b3c', icon: '🏾', name: { ar: 'بشرة سمراء', en: 'Brown Skin', fr: 'Peau Brune' } },
+                { id: 'skin_dark', cat: 'skin', price: 0, val: '#6e4226', icon: '🏿', name: { ar: 'بشرة داكنة', en: 'Dark Skin', fr: 'Peau Foncée' } },
+                { id: 'eyes_classic', cat: 'eyes', price: 0, val: 'classic', icon: '👀', name: { ar: 'عيون كلاسيك', en: 'Classic Eyes', fr: 'Yeux Classiques' } },
+                { id: 'eyes_fierce', cat: 'eyes', price: 25, val: 'fierce', icon: '😠', name: { ar: 'عيون حماسية', en: 'Fierce Eyes', fr: 'Yeux Intenses' } },
+                { id: 'head_none', cat: 'hair', price: 0, val: 'none', icon: '💈', name: { ar: 'شعر رياضي', en: 'Sport Hair', fr: 'Cheveux Sport' } },
+                { id: 'head_band', cat: 'hair', price: 30, val: 'headband', icon: '🎀', name: { ar: 'عصابة رأس', en: 'Headband', fr: 'Bandeau' } },
+                { id: 'head_gold', cat: 'hair', price: 60, val: 'goldband', icon: '👑', name: { ar: 'تاج البطل', en: 'Gold Band', fr: 'Bandeau Or' } }
+            ],
+            kit: [
+                { id: 'kit_red', cat: 'kit', price: 0, val: { c: '#ef4444', s: '#991b1b' }, icon: '🔴', name: { ar: 'طقم أحمر', en: 'Red Kit', fr: 'Maillot Rouge' } },
+                { id: 'kit_blue', cat: 'kit', price: 0, val: { c: '#2563eb', s: '#1e3a8a' }, icon: '🔵', name: { ar: 'طقم أزرق', en: 'Blue Kit', fr: 'Maillot Bleu' } },
+                { id: 'kit_green', cat: 'kit', price: 40, val: { c: '#10b981', s: '#065f46' }, icon: '🟢', name: { ar: 'طقم أخضر', en: 'Green Kit', fr: 'Maillot Vert' } },
+                { id: 'kit_gold', cat: 'kit', price: 80, val: { c: '#f59e0b', s: '#78350f' }, icon: '🟡', name: { ar: 'طقم ذهبي', en: 'Gold Kit', fr: 'Maillot Or' } },
+                { id: 'acc_none', cat: 'gear', price: 0, val: 'none', icon: '👕', name: { ar: 'بدون نظارة', en: 'No Gear', fr: 'Sans Acc.' } },
+                { id: 'acc_glasses', cat: 'gear', price: 45, val: 'glasses', icon: '🕶️', name: { ar: 'نظارة رياضية', en: 'Sport Glasses', fr: 'Lunettes' } },
+                { id: 'acc_armband', cat: 'gear', price: 35, val: 'armband', icon: '©️', name: { ar: 'شارة كابتن', en: 'Captain Band', fr: 'Brassard' } },
+                { id: 'acc_all', cat: 'gear', price: 70, val: 'all', icon: '⭐', name: { ar: 'كامل الإكسسوارات', en: 'Pro Gear Set', fr: 'Pack Pro' } }
+            ],
+            ball: [
+                { id: 'ball_classic', cat: 'ball', price: 0, val: { base: '#ffffff', acc: '#0f172a' }, icon: '⚽', name: { ar: 'كورة كلاسيك', en: 'Classic Ball', fr: 'Classique' } },
+                { id: 'ball_gold', cat: 'ball', price: 60, val: { base: '#facc15', acc: '#78350f' }, icon: '🥇', name: { ar: 'كورة ذهبية', en: 'Gold Ball', fr: 'Ballon Or' } },
+                { id: 'ball_neon', cat: 'ball', price: 75, val: { base: '#22c55e', acc: '#052e16' }, icon: '🟢', name: { ar: 'كورة نيون', en: 'Neon Fire', fr: 'Néon Feu' } },
+                { id: 'ball_retro', cat: 'ball', price: 50, val: { base: '#f97316', acc: '#431407' }, icon: '🟠', name: { ar: 'كورة ريترو', en: 'Retro Ball', fr: 'Rétro' } }
+            ],
+            stadium: [
+                { id: 'stad_classic', cat: 'stadium', price: 0, val: { g1: '#15803d', g2: '#166534', sky1: '#0284c7', sky2: '#38bdf8', post: '#ffffff' }, icon: '🏟️', name: { ar: 'كلاسيكي أخضر', en: 'Classic Green', fr: 'Gazon Vert' } },
+                { id: 'stad_night', cat: 'stadium', price: 40, val: { g1: '#065f46', g2: '#064e3b', sky1: '#020617', sky2: '#0f172a', post: '#38bdf8' }, icon: '🌙', name: { ar: 'ليلي وأضواء', en: 'Night Lights', fr: 'Nocturne' } },
+                { id: 'stad_futsal', cat: 'stadium', price: 55, val: { g1: '#1d4ed8', g2: '#1e40af', sky1: '#1e1b4b', sky2: '#312e81', post: '#fbbf24' }, icon: '🟦', name: { ar: 'صالات فوتسال', en: 'Futsal Court', fr: 'Futsal' } },
+                { id: 'stad_beach', cat: 'stadium', price: 65, val: { g1: '#d97706', g2: '#b45309', sky1: '#0369a1', sky2: '#7dd3fc', post: '#22c55e' }, icon: '🏖️', name: { ar: 'ملعب شاطئي', en: 'Beach Arena', fr: 'Plage' } }
+            ]
+        };
 
-      // Ceiling & walls
-      if (ballEntity.y < ballEntity.r + 36) {
-        ballEntity.y = ballEntity.r + 36;
-        ballEntity.vy = Math.abs(ballEntity.vy) * 0.72;
-      }
-      if (ballEntity.x < ballEntity.r + 12) {
-        ballEntity.x = ballEntity.r + 12;
-        ballEntity.vx = Math.abs(ballEntity.vx) * 0.78;
-      }
-      if (ballEntity.x > W - ballEntity.r - 12) {
-        ballEntity.x = W - ballEntity.r - 12;
-        ballEntity.vx = -Math.abs(ballEntity.vx) * 0.78;
-      }
-
-      // Goal detection (Left goal = AI scores, Right goal = Player scores)
-      if (ballEntity.y > goalTopY + ballEntity.r * 0.5) {
-        if (ballEntity.x < goalDepth + ballEntity.r * 0.4) {
-          aiEntity.score += 1;
-          document.getElementById("aiScore").textContent = String(aiEntity.score);
-          playTone(220, 0.35, "sawtooth", 0.09);
-          resetPositionsAfterGoal("ai");
-          return;
+        function getItemVal(section, id) {
+            const list = CATALOG[section] || [];
+            const found = list.find(x => x.id === id) || list[0];
+            return found ? found.val : null;
         }
-        if (ballEntity.x > W - goalDepth - ballEntity.r * 0.4) {
-          playerEntity.score += 1;
-          document.getElementById("playerScore").textContent = String(playerEntity.score);
-          playTone(880, 0.3, "triangle", 0.1);
-          resetPositionsAfterGoal("player");
-          return;
+
+        // ============================================================
+        // 4. AUTHENTICATION & LOCALSTORAGE ACCOUNT SYSTEM
+        // ============================================================
+        let isSignUpMode = false;
+        let currentUser = null;
+        let currentHubTab = 'body';
+        let pendingPurchaseItem = null;
+        let matchDifficulty = 'medium';
+        let matchDuration = 60;
+
+        function getUsers() {
+            try { return JSON.parse(localStorage.getItem('ca_users') || '[]'); } catch { return []; }
         }
-      }
-
-      // Ground bounce
-      if (ballEntity.y > groundY - ballEntity.r) {
-        ballEntity.y = groundY - ballEntity.r;
-        ballEntity.vy = -Math.abs(ballEntity.vy) * 0.76;
-        ballEntity.vx *= 0.88;
-      }
-
-      // Collisions with entities
-      [
-        { ent: playerEntity, isPlayer: true },
-        { ent: aiEntity, isPlayer: false }
-      ].forEach(({ ent, isPlayer }) => {
-        if (ent.stun > 0) return;
-        const dx = ballEntity.x - ent.x;
-        const dy = ballEntity.y - ent.y;
-        const dist = Math.hypot(dx, dy);
-        const minDist = ballEntity.r + ent.r;
-        if (dist > 0 && dist < minDist) {
-          const nx = dx / dist;
-          const ny = dy / dist;
-          ballEntity.x = ent.x + nx * (minDist + 1);
-          ballEntity.y = ent.y + ny * (minDist + 1);
-
-          const isKicking = isPlayer
-            ? keys.kick
-            : Math.abs(ballEntity.x - ent.x) < aiConfig.kickRange && ballEntity.y <= ent.y + 12;
-          const power = isKicking ? 14.5 : 8.2;
-
-          ballEntity.vx = nx * power + ent.vx * 0.65;
-          ballEntity.vy = ny * power - 3.5;
-          playTone(isKicking ? 540 : 300, 0.11, "square", 0.05);
+        function saveUsers(users) {
+            try { localStorage.setItem('ca_users', JSON.stringify(users)); } catch {}
         }
-      });
-    }
-
-    function renderScene() {
-      const canvas = document.getElementById("gameCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
-      const groundY = H - 72;
-      const goalTopY = groundY - 145;
-      const goalDepth = 76;
-
-      ctx.clearRect(0, 0, W, H);
-
-      // Stadium night sky & floodlights
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, groundY);
-      skyGrad.addColorStop(0, "#071024");
-      skyGrad.addColorStop(0.65, "#102447");
-      skyGrad.addColorStop(1, "#183b2b");
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, groundY);
-
-      // Crowd stands dots
-      for (let row = 0; row < 3; row++) {
-        for (let col = 0; col < 38; col++) {
-          const cx = 24 + col * 24 + (row % 2) * 8;
-          const cy = 62 + row * 18;
-          ctx.fillStyle = `hsla(${(col * 37 + row * 70) % 360}, 75%, 60%, 0.45)`;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-          ctx.fill();
+        function ensureAdminAccount() {
+            const users = getUsers();
+            const existingIdx = users.findIndex(u => (u.username && u.username.toLowerCase() === 'ibrahim') || u.phone === 'admin_ibrahim');
+            const defaultOwned = ['skin_light','skin_tan','skin_brown','skin_dark','eyes_classic','eyes_fierce','head_none','head_band','head_gold','kit_red','kit_blue','kit_green','kit_gold','acc_none','acc_glasses','acc_armband','acc_all','ball_classic','ball_gold','ball_neon','ball_retro','stad_classic','stad_night','stad_futsal','stad_beach'];
+            if (existingIdx === -1) {
+                users.push({
+                    name: 'Ibrahim (Admin)',
+                    username: 'ibrahim',
+                    phone: 'admin_ibrahim',
+                    pass: '2013128',
+                    role: 'admin',
+                    status: 'active',
+                    coins: 9999,
+                    owned: defaultOwned,
+                    equipped: { skin: 'skin_tan', eyes: 'eyes_fierce', hair: 'head_gold', kit: 'kit_gold', gear: 'acc_all', ball: 'ball_gold', stadium: 'stad_night' }
+                });
+                saveUsers(users);
+            } else {
+                users[existingIdx].username = 'ibrahim';
+                users[existingIdx].pass = '2013128';
+                users[existingIdx].role = 'admin';
+                if (!users[existingIdx].status) users[existingIdx].status = 'active';
+                saveUsers(users);
+            }
         }
-      }
-
-      // Pitch grass
-      const turfGrad = ctx.createLinearGradient(0, groundY, 0, H);
-      turfGrad.addColorStop(0, "#15803d");
-      turfGrad.addColorStop(1, "#0b4f26");
-      ctx.fillStyle = turfGrad;
-      ctx.fillRect(0, groundY, W, H - groundY);
-
-      // Center line & circle
-      ctx.strokeStyle = "rgba(255,255,255,0.45)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(W / 2, groundY);
-      ctx.lineTo(W / 2, H);
-      ctx.stroke();
-
-      // Goals (Left & Right)
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 4;
-      // Left goal
-      ctx.strokeRect(12, goalTopY, goalDepth, groundY - goalTopY);
-      // Right goal
-      ctx.strokeRect(W - 12 - goalDepth, goalTopY, goalDepth, groundY - goalTopY);
-
-      // Referee figure
-      ctx.save();
-      ctx.translate(refEntity.x, refEntity.y);
-      ctx.fillStyle = "#facc15";
-      ctx.beginPath();
-      ctx.arc(0, 0, 14, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(-10, 14, 20, 22);
-      ctx.restore();
-
-      // Draw Player & AI
-      const aiCust = {
-        ball: currentUser.customization.ball,
-        face: "f3",
-        eyes: "sharp",
-        kit: "blue",
-        glasses: "none",
-        badge: "none"
-      };
-      // Map AI kit safely
-      const aiKitObj = {
-        ball: currentUser.customization.ball,
-        face: "f3",
-        eyes: "sharp",
-        kit: "yellow",
-        glasses: "sport",
-        badge: "none"
-      };
-
-      drawPlayerCharacter(ctx, playerEntity.x, playerEntity.y, playerEntity.r, currentUser.customization, playerEntity.facing, playerEntity.stun);
-      drawPlayerCharacter(ctx, aiEntity.x, aiEntity.y, aiEntity.r, aiKitObj, aiEntity.facing, aiEntity.stun);
-
-      // Ball
-      drawBallShape(ctx, ballEntity.x, ballEntity.y, ballEntity.r, currentUser.customization.ball, ballEntity.angle);
-
-      // Active Emoji Bubble over player
-      if (activeEmoji && performance.now() < activeEmoji.expiresAt) {
-        ctx.save();
-        ctx.font = "bold 20px sans-serif";
-        ctx.textAlign = "center";
-        const bx = playerEntity.x;
-        const by = playerEntity.y - playerEntity.r - 36;
-        ctx.fillStyle = "rgba(9, 15, 28, 0.88)";
-        ctx.beginPath();
-        ctx.roundRect(bx - 76, by - 22, 152, 32, 12);
-        ctx.fill();
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(activeEmoji.text, bx, by);
-        ctx.restore();
-      }
-
-      // End of Match Overlay
-      if (matchFinished) {
-        ctx.fillStyle = "rgba(4, 8, 18, 0.78)";
-        ctx.fillRect(0, 0, W, H);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 36px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(matchResultBanner, W / 2, H / 2 - 26);
-
-        ctx.font = "bold 24px sans-serif";
-        ctx.fillStyle = "#00f5a0";
-        ctx.fillText(`${playerEntity.score} - ${aiEntity.score}`, W / 2, H / 2 + 22);
-
-        ctx.font = "16px sans-serif";
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillText(I18N[currentLang].playAgain + " → " + I18N[currentLang].startCompetitive, W / 2, H / 2 + 64);
-      }
-    }
-
-    // Keyboard & Touch bindings
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.jump = true;
-      if (e.key === " " || e.key === "k" || e.key === "K" || e.key === "Enter") {
-        if (matchActive) {
-          e.preventDefault();
-          keys.kick = true;
+        function isGuestUser(u) {
+            return !u || u.role === 'guest' || u.phone === 'guest_demo';
         }
-      }
-    });
+        function isAdminUser(u) {
+            return !!(u && u.role === 'admin');
+        }
+        function getAccountStatus(u) {
+            if (isGuestUser(u)) return 'guest';
+            if (u.status === 'pending' || u.status === 'inactive') return 'pending';
+            return 'active';
+        }
+        function persistCurrentUser() {
+            if (!currentUser) return;
+            try {
+                const users = getUsers();
+                const idx = users.findIndex(u => u.phone === currentUser.phone);
+                if (idx !== -1) users[idx] = currentUser;
+                saveUsers(users);
+                localStorage.setItem('ca_current_phone', currentUser.phone);
+            } catch {}
+        }
 
-    window.addEventListener("keyup", (e) => {
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.jump = false;
-      if (e.key === " " || e.key === "k" || e.key === "K" || e.key === "Enter") keys.kick = false;
-    });
+        function enterDemoGuest() {
+            ensureAudio();
+            ensureAdminAccount();
+            const users = getUsers();
+            let guest = users.find(u => u.phone === 'guest_demo');
+            if (!guest) {
+                guest = {
+                    name: currentLang === 'en' ? 'Guest Star' : currentLang === 'fr' ? 'Invité Pro' : 'ضيف كورة',
+                    username: 'guest_10',
+                    phone: 'guest_demo',
+                    pass: 'guest',
+                    role: 'guest',
+                    coins: 250,
+                    owned: ['skin_light','skin_tan','skin_brown','skin_dark','eyes_classic','head_none','kit_red','kit_blue','acc_none','ball_classic','stad_classic'],
+                    equipped: { skin: 'skin_tan', eyes: 'eyes_classic', hair: 'head_none', kit: 'kit_red', gear: 'acc_none', ball: 'ball_classic', stadium: 'stad_classic' }
+                };
+                users.push(guest);
+                saveUsers(users);
+            } else {
+                guest.role = 'guest';
+                saveUsers(users);
+            }
+            currentUser = guest;
+            persistCurrentUser();
+            playSound('whistle');
+            openHub();
+        }
 
-    function bindHoldButton(id, prop) {
-      const btn = document.getElementById(id);
-      if (!btn) return;
-      const setOn = (ev) => { ev.preventDefault(); keys[prop] = true; };
-      const setOff = (ev) => { ev.preventDefault(); keys[prop] = false; };
-      btn.addEventListener("pointerdown", setOn);
-      btn.addEventListener("pointerup", setOff);
-      btn.addEventListener("pointerleave", setOff);
-      btn.addEventListener("pointercancel", setOff);
-    }
+        function updateAuthUI() {
+            const nameGroup = document.getElementById('nameGroup');
+            const usernameGroup = document.getElementById('usernameGroup');
+            const phoneLabel = document.getElementById('phoneLabel');
+            const phoneInput = document.getElementById('inputPhone');
+            const sub = document.getElementById('authSubtitle');
+            const submit = document.getElementById('authSubmitBtn');
+            const toggle = document.getElementById('toggleAuthBtn');
+            if (isSignUpMode) {
+                nameGroup.classList.remove('hidden');
+                usernameGroup.classList.remove('hidden');
+                phoneLabel.textContent = t('labelPhone');
+                phoneInput.placeholder = t('phPhone');
+                phoneInput.type = 'tel';
+                sub.textContent = t('signupSubtitle');
+                submit.textContent = t('createAccount');
+                toggle.textContent = t('haveAccount');
+            } else {
+                nameGroup.classList.add('hidden');
+                usernameGroup.classList.add('hidden');
+                phoneLabel.textContent = t('labelLoginId');
+                phoneInput.placeholder = t('phLoginId');
+                phoneInput.type = 'text';
+                sub.textContent = t('loginSubtitle');
+                submit.textContent = t('enterArena');
+                toggle.textContent = t('noAccount');
+            }
+        }
+        function toggleAuthMode() {
+            isSignUpMode = !isSignUpMode;
+            document.getElementById('authError').classList.add('hidden');
+            updateAuthUI();
+            playSound('click');
+        }
+        function togglePasswordVisibility() {
+            const inp = document.getElementById('inputPass');
+            const btn = document.getElementById('eyeBtn');
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                inp.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+        function showAuthErr(msg) {
+            const el = document.getElementById('authError');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
 
-    bindHoldButton("btnLeft", "left");
-    bindHoldButton("btnRight", "right");
-    bindHoldButton("btnJump", "jump");
-    bindHoldButton("btnKick", "kick");
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            ensureAudio();
+            const identifier = document.getElementById('inputPhone').value.trim();
+            const pass = document.getElementById('inputPass').value;
+            const name = document.getElementById('inputName').value.trim();
+            const rawUsername = document.getElementById('inputUsername').value.trim();
+            const users = getUsers();
 
-    // Initialize language
-    setLanguage(currentLang);
-  </script>
+            if (!identifier) return showAuthErr(t('errPhoneReq'));
+
+            if (isSignUpMode) {
+                if (!name) return showAuthErr(t('errNameReq'));
+                if (users.some(u => u.phone === identifier)) return showAuthErr(t('errPhoneDup'));
+
+                const autoUsername = (rawUsername || name.toLowerCase().replace(/\s+/g, '_') + '_' + Math.floor(10 + Math.random() * 89)).toLowerCase();
+                if (autoUsername === 'ibrahim') return showAuthErr(t('errPhoneDup'));
+                const newUser = {
+                    name,
+                    username: autoUsername,
+                    phone: identifier,
+                    pass,
+                    role: 'user',
+                    status: 'active',
+                    coins: 120,
+                    owned: ['skin_light','skin_tan','skin_brown','skin_dark','eyes_classic','head_none','kit_red','kit_blue','acc_none','ball_classic','stad_classic'],
+                    equipped: { skin: 'skin_tan', eyes: 'eyes_classic', hair: 'head_none', kit: 'kit_red', gear: 'acc_none', ball: 'ball_classic', stadium: 'stad_classic' }
+                };
+                users.push(newUser);
+                saveUsers(users);
+                currentUser = newUser;
+            } else {
+                const needle = identifier.toLowerCase();
+                const found = users.find(u =>
+                    u.pass === pass && (
+                        (u.phone && u.phone.toLowerCase() === needle) ||
+                        (u.name && u.name.toLowerCase() === needle) ||
+                        (u.username && u.username.toLowerCase() === needle)
+                    )
+                );
+                if (!found) return showAuthErr(t('errInvalid'));
+                currentUser = found;
+            }
+            persistCurrentUser();
+            playSound('whistle');
+            if (isAdminUser(currentUser)) {
+                openAdminScreen();
+            } else {
+                openHub();
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            if (previewRaf) cancelAnimationFrame(previewRaf);
+            matchActive = false;
+            if (matchRaf) cancelAnimationFrame(matchRaf);
+            try { localStorage.removeItem('ca_current_phone'); } catch {}
+            document.getElementById('hubScreen').classList.add('hidden');
+            document.getElementById('adminScreen').classList.add('hidden');
+            document.getElementById('matchHud').classList.add('hidden');
+            document.getElementById('gameCanvas').classList.add('hidden');
+            document.getElementById('resultModal').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            playSound('click');
+        }
+
+        function openGuestLockModal() {
+            document.getElementById('guestLockModal').classList.remove('hidden');
+            playSound('card');
+        }
+        function closeGuestLockModal() {
+            document.getElementById('guestLockModal').classList.add('hidden');
+            playSound('click');
+        }
+        function goToFullAuthFromGuest() {
+            closeGuestLockModal();
+            isSignUpMode = true;
+            updateAuthUI();
+            logout();
+        }
+
+        function openAdminScreen() {
+            if (!isAdminUser(currentUser)) return openHub();
+            ensureAdminAccount();
+            if (previewRaf) cancelAnimationFrame(previewRaf);
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('hubScreen').classList.add('hidden');
+            document.getElementById('matchHud').classList.add('hidden');
+            document.getElementById('gameCanvas').classList.add('hidden');
+            document.getElementById('resultModal').classList.add('hidden');
+            document.getElementById('adminScreen').classList.remove('hidden');
+            renderAdminScreen();
+        }
+
+        function toggleAccountStatus(phone) {
+            if (!isAdminUser(currentUser)) return;
+            const users = getUsers();
+            const idx = users.findIndex(u => u.phone === phone);
+            if (idx === -1) return;
+            const currentStatus = getAccountStatus(users[idx]);
+            if (currentStatus === 'guest') return;
+            users[idx].status = currentStatus === 'active' ? 'pending' : 'active';
+            saveUsers(users);
+            if (currentUser.phone === phone) currentUser = users[idx];
+            playSound('click');
+            renderAdminScreen();
+        }
+
+        function renderAdminScreen() {
+            ensureAdminAccount();
+            const users = getUsers();
+            const activeCount = users.filter(u => getAccountStatus(u) === 'active').length;
+            const totalCoins = users.reduce((sum, u) => sum + (Number(u.coins) || 0), 0);
+
+            document.getElementById('kpiTotalAccounts').textContent = users.length;
+            document.getElementById('kpiActiveAccounts').textContent = activeCount;
+            document.getElementById('kpiTotalCoins').textContent = totalCoins;
+
+            const query = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('adminStatusFilter')?.value || 'all';
+
+            const filtered = users.filter(u => {
+                const st = getAccountStatus(u);
+                if (statusFilter !== 'all' && st !== statusFilter) return false;
+                if (!query) return true;
+                return (
+                    (u.name && u.name.toLowerCase().includes(query)) ||
+                    (u.username && u.username.toLowerCase().includes(query)) ||
+                    (u.phone && u.phone.toLowerCase().includes(query))
+                );
+            });
+
+            const tbody = document.getElementById('adminScreenTableBody');
+            tbody.innerHTML = '';
+            if (filtered.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="6" class="py-6 px-3 text-center text-slate-400 font-bold">${t('noAccountsMatch')}</td>`;
+                tbody.appendChild(tr);
+                return;
+            }
+
+            filtered.forEach(u => {
+                const st = getAccountStatus(u);
+                const statusBadge = st === 'active'
+                    ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">${t('statusActive')}</span>`
+                    : st === 'guest'
+                        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-slate-500/20 text-slate-300 border border-slate-400/30">${t('statusGuest')}</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-400/40">${t('statusPending')}</span>`;
+
+                const canToggle = st !== 'guest' && u.role !== 'admin';
+                const toggleBtn = canToggle
+                    ? `<button type="button" onclick="toggleAccountStatus('${String(u.phone).replace(/'/g, "\\'")}')" class="btn-press px-2.5 py-1 rounded-lg text-[11px] font-black ${st === 'active' ? 'bg-amber-500/85 text-slate-950' : 'bg-emerald-500/85 text-white'}">${st === 'active' ? t('toggleDeactivate') : t('toggleActivate')}</button>`
+                    : `<span class="text-[11px] text-slate-400 font-bold">${u.role === 'admin' ? t('roleAdmin') : t('statusGuest')}</span>`;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-bold text-white">${u.name || '-'}</td>
+                    <td class="py-2.5 px-3 text-sky-300">${u.username || '-'}</td>
+                    <td class="py-2.5 px-3 text-slate-300">${u.phone || '-'}</td>
+                    <td class="py-2.5 px-3">${statusBadge}</td>
+                    <td class="py-2.5 px-3 text-end font-black text-amber-300">🪙 ${Number(u.coins) || 0}</td>
+                    <td class="py-2.5 px-3 text-end">${toggleBtn}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ============================================================
+        // 5. HUB, SHOP, CUSTOMIZATION & REFERENCE IMAGE HELPERS
+        // ============================================================
+        function openHub() {
+            if (!currentUser) return;
+            if (isAdminUser(currentUser)) return openAdminScreen();
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('adminScreen').classList.add('hidden');
+            document.getElementById('matchHud').classList.add('hidden');
+            document.getElementById('gameCanvas').classList.add('hidden');
+            document.getElementById('resultModal').classList.add('hidden');
+            document.getElementById('hubScreen').classList.remove('hidden');
+
+            document.getElementById('hubUserName').textContent = currentUser.name || currentUser.username || 'Player';
+            document.getElementById('hubCoins').textContent = Number(currentUser.coins) || 0;
+
+            const adminBtn = document.getElementById('adminPanelBtn');
+            if (adminBtn) adminBtn.classList.toggle('hidden', !isAdminUser(currentUser));
+
+            setDifficulty(matchDifficulty);
+            setDuration(matchDuration);
+            switchHubTab(currentHubTab);
+            startPreviewLoop();
+        }
+
+        function switchHubTab(tab) {
+            currentHubTab = tab;
+            document.querySelectorAll('.hub-tab').forEach(btn => {
+                const active = btn.dataset.tab === tab;
+                btn.className = `hub-tab py-1.5 rounded-xl text-[10px] sm:text-xs font-bold transition ${active ? 'bg-emerald-500 text-white shadow' : 'text-slate-300 hover:text-white'}`;
+            });
+            renderHubTab();
+            playSound('click');
+        }
+
+        function renderHubTab() {
+            const container = document.getElementById('hubTabContent');
+            if (!container || !currentUser) return;
+            container.innerHTML = '';
+            const list = CATALOG[currentHubTab] || [];
+
+            list.forEach(item => {
+                const owned = currentUser.owned.includes(item.id);
+                const equipped = currentUser.equipped[item.cat] === item.id;
+                const label = item.name[currentLang] || item.name.en;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.onclick = () => onSelectCatalogItem(item);
+                card.className = `btn-press p-2.5 rounded-2xl text-start flex flex-col justify-between gap-1.5 transition ${
+                    equipped
+                        ? 'bg-emerald-500/25 border-emerald-400 text-white'
+                        : owned
+                            ? 'bg-slate-800/85 border-white/15 text-slate-100'
+                            : 'bg-slate-900/90 border-amber-400/35 text-white'
+                }`;
+
+                const badge = equipped
+                    ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">${t('equipped')}</span>`
+                    : owned
+                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-200">${t('equip')}</span>`
+                        : `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">🪙 ${item.price}</span>`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <span class="text-xl">${item.icon || '⚽'}</span>
+                        ${badge}
+                    </div>
+                    <div class="text-xs font-black truncate w-full">${label}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setDifficulty(diff) {
+            matchDifficulty = diff;
+            document.querySelectorAll('.diff-btn').forEach(b => {
+                const active = b.dataset.diff === diff;
+                b.className = `diff-btn py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition ${active ? 'bg-sky-500 text-slate-950 border-sky-300' : 'bg-slate-800/80 text-slate-300 border-white/10'}`;
+            });
+        }
+
+        function setDuration(dur) {
+            matchDuration = Number(dur) || 60;
+            document.querySelectorAll('.dur-btn').forEach(b => {
+                const active = Number(b.dataset.dur) === matchDuration;
+                b.className = `dur-btn py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition ${active ? 'bg-emerald-500 text-slate-950 border-emerald-300' : 'bg-slate-800/80 text-slate-300 border-white/10'}`;
+            });
+        }
+
+        function onSelectCatalogItem(item) {
+            if (!currentUser) return;
+            if (currentUser.owned.includes(item.id)) {
+                currentUser.equipped[item.cat] = item.id;
+                persistCurrentUser();
+                renderHubTab();
+                playSound('click');
+                return;
+            }
+            pendingPurchaseItem = item;
+            const label = item.name[currentLang] || item.name.en;
+            document.getElementById('buyModalText').textContent = t('confirmBuyMsg')
+                .replace('{price}', item.price)
+                .replace('{item}', label);
+            document.getElementById('buyModal').classList.remove('hidden');
+            playSound('click');
+        }
+
+        function closeBuyModal() {
+            pendingPurchaseItem = null;
+            document.getElementById('buyModal').classList.add('hidden');
+            playSound('click');
+        }
+
+        function confirmPurchase() {
+            if (!pendingPurchaseItem || !currentUser) return;
+            const item = pendingPurchaseItem;
+            if (currentUser.coins < item.price) {
+                document.getElementById('buyModalText').textContent = t('notEnoughCoins');
+                playSound('card');
+                return;
+            }
+            currentUser.coins -= item.price;
+            currentUser.owned.push(item.id);
+            currentUser.equipped[item.cat] = item.id;
+            persistCurrentUser();
+            document.getElementById('hubCoins').textContent = currentUser.coins;
+            closeBuyModal();
+            renderHubTab();
+            playSound('coin');
+        }
+
+        function handleRefImageUpload(e) {
+            const file = e.target && e.target.files && e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const img = document.getElementById('refImagePreview');
+            const tray = document.getElementById('refImageTray');
+            if (img && tray) {
+                img.src = url;
+                tray.classList.remove('hidden');
+            }
+        }
+        function clearRefImage() {
+            const img = document.getElementById('refImagePreview');
+            const tray = document.getElementById('refImageTray');
+            const inp = document.getElementById('refImageInput');
+            if (img) img.src = '';
+            if (tray) tray.classList.add('hidden');
+            if (inp) inp.value = '';
+        }
+
+        // ============================================================
+        // 6. COMPLETE OVERHAUL: MODERN CARTOON-SPORTS PLAYER RENDERER
+        // ============================================================
+        function drawAthleticPlayer(c, x, y, scale, runPhase, isMoving, facing, kickProg, eq, isBot = false) {
+            const skin = isBot ? '#c68642' : getItemVal('body', eq.skin);
+            const eyes = isBot ? 'fierce' : getItemVal('body', eq.eyes);
+            const hairAcc = isBot ? 'none' : getItemVal('body', eq.hair);
+            const kit = isBot ? { c: '#e11d48', s: '#881337' } : getItemVal('kit', eq.kit);
+            const gear = isBot ? 'none' : getItemVal('kit', eq.gear);
+            const outline = '#0f172a';
+
+            c.save();
+            c.translate(x, y);
+            c.scale(scale * facing, scale);
+
+            // Ground shadow
+            c.fillStyle = 'rgba(0,0,0,0.34)';
+            c.beginPath();
+            c.ellipse(0, 3, 24, 6.5, 0, 0, Math.PI * 2);
+            c.fill();
+
+            const bob = isMoving ? Math.abs(Math.sin(runPhase)) * 4.5 : Math.sin(performance.now() * 0.0045) * 1.6;
+            c.translate(0, -bob);
+
+            const legSwing = isMoving ? Math.sin(runPhase) * 0.55 : 0;
+            const kickRot = kickProg > 0 ? Math.sin(kickProg * Math.PI) * 1.1 : 0;
+            const armSwing = isMoving ? -Math.sin(runPhase) * 0.52 : Math.sin(performance.now() * 0.003) * 0.06;
+            const kickArmLift = kickProg > 0 ? Math.sin(kickProg * Math.PI) * 0.35 : 0;
+
+            const drawArm = (sx, sy, angle, isFront) => {
+                c.save();
+                c.translate(sx, sy);
+                c.rotate(angle);
+                if (!isFront) c.globalAlpha = 0.92;
+
+                c.fillStyle = skin;
+                c.strokeStyle = outline;
+                c.lineWidth = 2;
+                c.beginPath();
+                c.roundRect(-4.2, 9, 8.4, 15.5, 4);
+                c.fill();
+                c.stroke();
+
+                c.fillStyle = skin;
+                c.beginPath();
+                c.arc(0, 26, 4.9, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+
+                c.fillStyle = isFront ? kit.c : kit.s;
+                c.beginPath();
+                c.roundRect(-6, -2.5, 12, 13.5, [5, 5, 3, 3]);
+                c.fill();
+                c.stroke();
+
+                c.fillStyle = 'rgba(255,255,255,0.45)';
+                c.fillRect(-5, 8.2, 10, 2.2);
+
+                if (isFront && (gear === 'armband' || gear === 'all')) {
+                    c.fillStyle = '#facc15';
+                    c.beginPath();
+                    c.roundRect(-6.4, 4, 12.8, 4.6, 1.5);
+                    c.fill();
+                    c.strokeStyle = '#78350f';
+                    c.lineWidth = 1.4;
+                    c.stroke();
+                }
+
+                c.globalAlpha = 1;
+                c.restore();
+            };
+
+            const drawLeg = (hx, angle, kneeBend, isFront) => {
+                c.save();
+                c.translate(hx, -33);
+                c.rotate(angle);
+
+                c.fillStyle = skin;
+                c.strokeStyle = outline;
+                c.lineWidth = 2;
+                c.beginPath();
+                c.roundRect(-5.2, -1, 10.4, 17, 4.5);
+                c.fill();
+                c.stroke();
+
+                c.translate(0, 14);
+                c.rotate(kneeBend);
+
+                c.fillStyle = isFront ? '#ffffff' : '#e2e8f0';
+                c.beginPath();
+                c.roundRect(-4.7, -1, 9.4, 16, 3);
+                c.fill();
+                c.stroke();
+
+                c.fillStyle = kit.c;
+                c.fillRect(-4, 2, 8, 2.8);
+                c.fillRect(-4, 6.2, 8, 2);
+
+                c.fillStyle = isBot ? '#1e293b' : '#0f172a';
+                c.beginPath();
+                c.roundRect(-6, 12.5, 18.5, 8.5, [3, 6, 4, 4]);
+                c.fill();
+                c.stroke();
+                c.fillStyle = isBot ? '#fb7185' : '#38bdf8';
+                c.fillRect(-1.5, 15.2, 9.5, 2.6);
+                c.fillStyle = '#f8fafc';
+                c.fillRect(-4.5, 20.5, 3, 2);
+                c.fillRect(1.5, 20.5, 3, 2);
+                c.fillRect(7.5, 20.5, 3, 2);
+
+                c.restore();
+            };
+
+            drawArm(-11.5, -66, -armSwing - 0.16 - kickArmLift, false);
+            drawLeg(-6, -legSwing, isMoving ? Math.max(0, -legSwing) * 0.45 : 0.04, false);
+
+            c.fillStyle = kit.s;
+            c.strokeStyle = outline;
+            c.lineWidth = 2.2;
+            c.beginPath();
+            c.roundRect(-14.5, -45, 29, 16.5, [4, 4, 5, 5]);
+            c.fill();
+            c.stroke();
+
+            c.fillStyle = kit.c;
+            c.strokeStyle = outline;
+            c.lineWidth = 2.4;
+            c.beginPath();
+            c.moveTo(-17.5, -73.5);
+            c.lineTo(17.5, -73.5);
+            c.lineTo(13.8, -42);
+            c.lineTo(-13.8, -42);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            c.fillStyle = 'rgba(0,0,0,0.18)';
+            c.fillRect(-16.2, -72, 7.5, 29);
+            c.fillStyle = 'rgba(255,255,255,0.22)';
+            c.fillRect(-4.5, -72, 9, 29);
+
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.moveTo(-7, -73);
+            c.lineTo(0, -65.5);
+            c.lineTo(7, -73);
+            c.closePath();
+            c.fill();
+            c.strokeStyle = outline;
+            c.lineWidth = 1.6;
+            c.stroke();
+
+            c.fillStyle = '#ffffff';
+            c.font = '900 13px Inter, sans-serif';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(isBot ? '9' : '10', 1, -55);
+
+            const frontAngle = kickProg > 0 ? -kickRot : legSwing;
+            const frontKnee = kickProg > 0 ? 0.15 : (isMoving ? Math.max(0, legSwing) * 0.45 : 0.04);
+            drawLeg(6.2, frontAngle, frontKnee, true);
+            drawArm(11.5, -66, armSwing + 0.14 + kickArmLift, true);
+
+            c.fillStyle = skin;
+            c.strokeStyle = outline;
+            c.lineWidth = 2;
+            c.beginPath();
+            c.roundRect(-5.5, -83, 11, 11.5, 3);
+            c.fill();
+            c.stroke();
+            c.fillStyle = 'rgba(0,0,0,0.16)';
+            c.beginPath();
+            c.ellipse(0, -80.5, 4.6, 2, 0, 0, Math.PI * 2);
+            c.fill();
+
+            c.fillStyle = skin;
+            c.strokeStyle = outline;
+            c.lineWidth = 2.2;
+            c.beginPath();
+            c.ellipse(0.5, -96.5, 16, 16.5, 0, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+
+            c.fillStyle = skin;
+            c.beginPath();
+            c.ellipse(-14.5, -95.5, 3.6, 4.6, -0.1, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+
+            c.fillStyle = 'rgba(244,114,182,0.22)';
+            c.beginPath();
+            c.ellipse(3, -91.5, 3.5, 2, 0, 0, Math.PI * 2);
+            c.fill();
+
+            c.fillStyle = isBot ? '#292524' : '#1c1917';
+            c.strokeStyle = outline;
+            c.lineWidth = 1.8;
+            c.beginPath();
+            c.moveTo(-15.2, -96.5);
+            c.quadraticCurveTo(-18, -110, -5, -113.5);
+            c.quadraticCurveTo(3, -116.5, 11, -112);
+            c.quadraticCurveTo(18, -108.5, 16.2, -100.5);
+            c.quadraticCurveTo(11.5, -104.5, 4, -104);
+            c.quadraticCurveTo(-4, -105.5, -10, -102);
+            c.lineTo(-12.5, -96);
+            c.closePath();
+            c.fill();
+            c.stroke();
+
+            if (hairAcc === 'headband') {
+                c.fillStyle = '#ef4444';
+                c.strokeStyle = outline;
+                c.lineWidth = 1.6;
+                c.beginPath();
+                c.roundRect(-15.2, -105.5, 31.2, 4.8, 2);
+                c.fill();
+                c.stroke();
+            } else if (hairAcc === 'goldband') {
+                c.fillStyle = '#fbbf24';
+                c.strokeStyle = outline;
+                c.lineWidth = 1.6;
+                c.beginPath();
+                c.roundRect(-15.2, -106.2, 31.2, 5.4, 2);
+                c.fill();
+                c.stroke();
+            }
+
+            c.fillStyle = '#ffffff';
+            c.strokeStyle = outline;
+            c.lineWidth = 1.6;
+            c.beginPath();
+            c.ellipse(6.8, -96, 4.8, 4.3, 0, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+
+            c.fillStyle = isBot ? '#b91c1c' : '#2563eb';
+            c.beginPath();
+            c.arc(8, -96, 2.7, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#0f172a';
+            c.beginPath();
+            c.arc(8.3, -96, 1.5, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.arc(9.1, -97.1, 1.0, 0, Math.PI * 2);
+            c.fill();
+
+            c.strokeStyle = '#1c1917';
+            c.lineWidth = 2.6;
+            c.lineCap = 'round';
+            c.beginPath();
+            if (eyes === 'fierce' || kickProg > 0) {
+                c.moveTo(1.8, -102.6);
+                c.lineTo(11.6, -100.1);
+            } else {
+                c.moveTo(2, -101.6);
+                c.quadraticCurveTo(6.8, -103.8, 11.6, -101.2);
+            }
+            c.stroke();
+
+            if (gear === 'glasses' || gear === 'all') {
+                c.fillStyle = 'rgba(56,189,248,0.38)';
+                c.strokeStyle = outline;
+                c.lineWidth = 1.8;
+                c.beginPath();
+                c.roundRect(1, -100.8, 12.6, 8.6, 2.8);
+                c.fill();
+                c.stroke();
+                c.beginPath();
+                c.moveTo(1, -96.8);
+                c.lineTo(-14.5, -95.2);
+                c.stroke();
+            }
+
+            c.strokeStyle = 'rgba(124,45,18,0.55)';
+            c.lineWidth = 1.5;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.moveTo(12.6, -95);
+            c.lineTo(14.6, -91.8);
+            c.lineTo(12, -91);
+            c.stroke();
+
+            c.strokeStyle = '#7c2d12';
+            c.lineWidth = 2.1;
+            c.lineCap = 'round';
+            c.beginPath();
+            c.arc(6.2, -89.8, 4.5, 0.12 * Math.PI, 0.85 * Math.PI);
+            c.stroke();
+
+            c.restore();
+        }
+
+        let previewRaf = null;
+        function startPreviewLoop() {
+            if (previewRaf) cancelAnimationFrame(previewRaf);
+            const pCanvas = document.getElementById('previewCanvas');
+            const pCtx = pCanvas.getContext('2d');
+            const draw = () => {
+                if (document.getElementById('hubScreen').classList.contains('hidden')) return;
+                const r = pCanvas.getBoundingClientRect();
+                if (r.width > 0 && r.height > 0) {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    pCanvas.width = Math.floor(r.width * dpr);
+                    pCanvas.height = Math.floor(r.height * dpr);
+                    pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                    const st = getItemVal('stadium', currentUser.equipped.stadium);
+                    const grad = pCtx.createLinearGradient(0, 0, 0, r.height);
+                    grad.addColorStop(0, st.sky1);
+                    grad.addColorStop(0.55, st.sky2);
+                    grad.addColorStop(0.55, st.g1);
+                    grad.addColorStop(1, st.g2);
+                    pCtx.fillStyle = grad;
+                    pCtx.fillRect(0, 0, r.width, r.height);
+
+                    const tSec = performance.now() * 0.008;
+                    drawAthleticPlayer(pCtx, r.width / 2, r.height * 0.86, Math.min(r.height / 145, 1.35), tSec, true, 1, 0, currentUser.equipped, false);
+                }
+                previewRaf = requestAnimationFrame(draw);
+            };
+            draw();
+        }
+
+        // ============================================================
+        // 7. HEAD-TO-HEAD SOCCER MATCH ENGINE (100vw x 100vh)
+        // ============================================================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let cw = 800, ch = 500, groundY = 400;
+        let matchActive = false;
+        let matchRaf = null;
+        let lastTs = 0;
+        let timerSec = 60;
+        let timerAcc = 0;
+        let pScore = 0, bScore = 0, matchCoins = 0;
+        let coinSpawn = null;
+        let cardCooldown = 0;
+        let pStun = 0, bStun = 0;
+        let pYellow = 0;
+
+        const keys = { left: false, right: false, jump: false, kick: false };
+        const pl = { x: 200, y: 400, vx: 0, vy: 0, facing: 1, run: 0, kick: 0 };
+        const bot = { x: 600, y: 400, vx: 0, vy: 0, facing: -1, run: 0, kick: 0 };
+        const ball = { x: 400, y: 200, vx: 0, vy: 0, r: 15, spin: 0 };
+
+        function resizeGame() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            cw = window.innerWidth;
+            ch = window.innerHeight;
+            canvas.width = Math.floor(cw * dpr);
+            canvas.height = Math.floor(ch * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            groundY = ch * 0.80;
+        }
+        window.addEventListener('resize', resizeGame);
+
+        function showCommentary(text) {
+            const box = document.getElementById('commentaryBox');
+            const txt = document.getElementById('commentaryText');
+            txt.textContent = text;
+            box.classList.remove('hidden', 'commentary-anim');
+            void box.offsetWidth;
+            box.classList.add('commentary-anim');
+        }
+        function showCard(isRed) {
+            const ov = document.getElementById('cardOverlay');
+            const rect = document.getElementById('cardRect');
+            const lbl = document.getElementById('cardLabel');
+            rect.style.background = isRed ? '#ef4444' : '#facc15';
+            lbl.textContent = isRed ? t('redCard') : t('yellowCard');
+            ov.classList.remove('hidden');
+            playSound('card');
+            setTimeout(() => ov.classList.add('hidden'), 1500);
+        }
+
+        function resetPositions() {
+            pl.x = cw * 0.25; pl.y = groundY; pl.vx = 0; pl.vy = 0; pl.facing = 1;
+            bot.x = cw * 0.75; bot.y = groundY; bot.vx = 0; bot.vy = 0; bot.facing = -1;
+            ball.x = cw * 0.5; ball.y = ch * 0.35; ball.vx = 0; ball.vy = 0;
+        }
+
+        function startMatch() {
+            if (isGuestUser(currentUser)) {
+                openGuestLockModal();
+                return;
+            }
+            ensureAudio();
+            resizeGame();
+            document.getElementById('hubScreen').classList.add('hidden');
+            document.getElementById('resultModal').classList.add('hidden');
+            canvas.classList.remove('hidden');
+            document.getElementById('matchHud').classList.remove('hidden');
+
+            pScore = 0; bScore = 0; matchCoins = 0; pYellow = 0;
+            timerSec = matchDuration; timerAcc = 0;
+            pStun = 0; bStun = 0; cardCooldown = 0; coinSpawn = null;
+            document.getElementById('hudPlayerScore').textContent = '0';
+            document.getElementById('hudBotScore').textContent = '0';
+            document.getElementById('hudTimer').textContent = timerSec;
+            document.getElementById('hudCoins').textContent = '0';
+            document.getElementById('hudDiffBadge').textContent = t(matchDifficulty);
+
+            resetPositions();
+            matchActive = true;
+            lastTs = performance.now();
+            playSound('whistle');
+            if (matchRaf) cancelAnimationFrame(matchRaf);
+            matchRaf = requestAnimationFrame(matchLoop);
+        }
+
+        function exitMatchToHub() {
+            matchActive = false;
+            if (matchRaf) cancelAnimationFrame(matchRaf);
+            openHub();
+        }
+
+        function endMatch() {
+            matchActive = false;
+            playSound('whistle');
+            let bonus = 0;
+            if (pScore > bScore) {
+                bonus = 50;
+                document.getElementById('resultIcon').textContent = '🏆';
+                document.getElementById('resultTitle').textContent = t('winTitle');
+            } else if (pScore < bScore) {
+                bonus = 10;
+                document.getElementById('resultIcon').textContent = '⚽';
+                document.getElementById('resultTitle').textContent = t('loseTitle');
+            } else {
+                bonus = 25;
+                document.getElementById('resultIcon').textContent = '🤝';
+                document.getElementById('resultTitle').textContent = t('drawTitle');
+            }
+            const totalEarned = matchCoins + bonus;
+            currentUser.coins = (Number(currentUser.coins) || 0) + totalEarned;
+            persistCurrentUser();
+
+            document.getElementById('resultScore').textContent = `${pScore} - ${bScore}`;
+            document.getElementById('resultReward').textContent = t('rewardMsg').replace('{coins}', totalEarned);
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function matchLoop(ts) {
+            if (!matchActive) return;
+            const dt = Math.min((ts - lastTs) / 1000, 0.05);
+            lastTs = ts;
+
+            updateMatch(dt);
+            drawMatch();
+            matchRaf = requestAnimationFrame(matchLoop);
+        }
+
+        function updateMatch(dt) {
+            timerAcc += dt;
+            if (timerAcc >= 1) {
+                timerAcc -= 1;
+                timerSec -= 1;
+                document.getElementById('hudTimer').textContent = Math.max(0, timerSec);
+                if (timerSec <= 0) return endMatch();
+            }
+
+            if (cardCooldown > 0) cardCooldown -= dt;
+            if (pStun > 0) pStun -= dt;
+            if (bStun > 0) bStun -= dt;
+
+            if (!coinSpawn && Math.random() < dt * 0.22) {
+                coinSpawn = { x: cw * (0.25 + Math.random() * 0.5), y: groundY - 60 - Math.random() * 110, life: 7 };
+            }
+            if (coinSpawn) {
+                coinSpawn.life -= dt;
+                if (coinSpawn.life <= 0) coinSpawn = null;
+                else if (Math.hypot(pl.x - coinSpawn.x, (pl.y - 50) - coinSpawn.y) < 42) {
+                    matchCoins += 15;
+                    document.getElementById('hudCoins').textContent = matchCoins;
+                    showCommentary(t('coinPicked'));
+                    playSound('coin');
+                    coinSpawn = null;
+                }
+            }
+
+            const gravity = 1550;
+            const pSpeed = 340;
+            if (pStun <= 0) {
+                const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+                pl.vx = dir * pSpeed;
+                if (dir !== 0) { pl.facing = dir; pl.run += dt * 15; }
+                if (keys.jump && pl.y >= groundY - 1) {
+                    pl.vy = -640;
+                    playSound('jump');
+                }
+                if (keys.kick && pl.kick <= 0) {
+                    pl.kick = 0.25;
+                    const dist = Math.hypot(ball.x - pl.x, ball.y - (pl.y - 25));
+                    if (dist < 68) {
+                        ball.vx = 540 * pl.facing + pl.vx * 0.3;
+                        ball.vy = -340;
+                        playSound('kick');
+                    }
+                }
+            } else {
+                pl.vx = 0;
+            }
+            if (pl.kick > 0) pl.kick = Math.max(0, pl.kick - dt);
+
+            pl.vy += gravity * dt;
+            pl.x = Math.max(40, Math.min(cw - 40, pl.x + pl.vx * dt));
+            pl.y += pl.vy * dt;
+            if (pl.y > groundY) { pl.y = groundY; pl.vy = 0; }
+
+            const botSpeed = matchDifficulty === 'easy' ? 165 : matchDifficulty === 'hard' ? 285 : 225;
+            if (bStun <= 0) {
+                const targetX = ball.x > cw * 0.3 ? ball.x + 25 : cw * 0.72;
+                const diff = targetX - bot.x;
+                if (Math.abs(diff) > 12) {
+                    bot.vx = Math.sign(diff) * botSpeed;
+                    bot.facing = -1;
+                    bot.run += dt * 12;
+                } else bot.vx = 0;
+                if (ball.y < groundY - 90 && Math.abs(ball.x - bot.x) < 60 && bot.y >= groundY - 1) {
+                    bot.vy = -600;
+                }
+                if (Math.hypot(ball.x - bot.x, ball.y - (bot.y - 25)) < 60 && bot.kick <= 0) {
+                    bot.kick = 0.25;
+                    ball.vx = -480;
+                    ball.vy = -310;
+                    playSound('kick');
+                }
+            } else bot.vx = 0;
+            if (bot.kick > 0) bot.kick = Math.max(0, bot.kick - dt);
+
+            bot.vy += gravity * dt;
+            bot.x = Math.max(40, Math.min(cw - 40, bot.x + bot.vx * dt));
+            bot.y += bot.vy * dt;
+            if (bot.y > groundY) { bot.y = groundY; bot.vy = 0; }
+
+            if (cardCooldown <= 0 && Math.abs(pl.x - bot.x) < 34 && Math.abs(pl.y - bot.y) < 30 && pl.kick > 0) {
+                pYellow += 1;
+                cardCooldown = 4.5;
+                if (pYellow >= 2) {
+                    showCard(true);
+                    pStun = 2.0;
+                    pYellow = 0;
+                } else {
+                    showCard(false);
+                    pStun = 1.0;
+                }
+            }
+
+            ball.vy += 980 * dt;
+            ball.x += ball.vx * dt;
+            ball.y += ball.vy * dt;
+            ball.spin += ball.vx * dt * 0.03;
+
+            if (ball.y + ball.r > groundY) {
+                ball.y = groundY - ball.r;
+                ball.vy = -Math.abs(ball.vy) * 0.72;
+                ball.vx *= 0.96;
+            }
+            if (ball.y - ball.r < 0) {
+                ball.y = ball.r;
+                ball.vy = Math.abs(ball.vy) * 0.7;
+            }
+
+            [pl, bot].forEach((ent, idx) => {
+                const dx = ball.x - ent.x;
+                const dy = ball.y - (ent.y - 46);
+                const d = Math.hypot(dx, dy);
+                if (d < ball.r + 24 && d > 0) {
+                    const nx = dx / d, ny = dy / d;
+                    ball.x = ent.x + nx * (ball.r + 25);
+                    ball.y = (ent.y - 46) + ny * (ball.r + 25);
+                    ball.vx = nx * 360 + ent.vx * 0.5;
+                    ball.vy = ny * 360 - 120;
+                    playSound('kick');
+                    if (idx === 1 && Math.random() < 0.2) {
+                        const list = t('saveComments');
+                        showCommentary(list[Math.floor(Math.random() * list.length)]);
+                    }
+                }
+            });
+
+            const goalTop = groundY - ch * 0.28;
+            if (ball.x - ball.r < 28 && ball.y > goalTop) {
+                bScore += 1;
+                document.getElementById('hudBotScore').textContent = bScore;
+                playSound('goal');
+                resetPositions();
+            } else if (ball.x + ball.r > cw - 28 && ball.y > goalTop) {
+                pScore += 1;
+                matchCoins += 20;
+                document.getElementById('hudPlayerScore').textContent = pScore;
+                document.getElementById('hudCoins').textContent = matchCoins;
+                const comments = t('goalComments');
+                showCommentary(comments[Math.floor(Math.random() * comments.length)]);
+                playSound('goal');
+                resetPositions();
+            } else {
+                if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.8; }
+                if (ball.x + ball.r > cw) { ball.x = cw - ball.r; ball.vx = -Math.abs(ball.vx) * 0.8; }
+            }
+        }
+
+        function drawMatch() {
+            const st = getItemVal('stadium', currentUser.equipped.stadium);
+            const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+            sky.addColorStop(0, st.sky1);
+            sky.addColorStop(1, st.sky2);
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, cw, groundY);
+
+            const standTop = Math.max(46, groundY - Math.min(185, ch * 0.27));
+            const standHeight = Math.max(54, groundY - standTop);
+            const crowdCache = getStaticCrowdCanvas(cw, standHeight, st);
+            ctx.drawImage(crowdCache, 0, standTop - 14);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, groundY - 14, cw, 14);
+            const boardW = 112;
+            const boardTexts = ['KORACLASH', 'CLASH ARENA', 'FAIR PLAY', 'TURBO KICK', 'PRO LEAGUE'];
+            for (let bx = 0; bx < cw; bx += boardW) {
+                const bi = Math.floor(bx / boardW) % boardTexts.length;
+                const isBrand = bi === 0 || bi === 1;
+                ctx.fillStyle = isBrand ? '#047857' : (bi % 2 === 0 ? '#1e293b' : '#0369a1');
+                ctx.fillRect(bx + 2, groundY - 12.5, boardW - 4, 11);
+                ctx.strokeStyle = isBrand ? '#34d399' : 'rgba(255,255,255,0.22)';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(bx + 2, groundY - 12.5, boardW - 4, 11);
+                ctx.fillStyle = isBrand ? '#ecfdf5' : '#f8fafc';
+                ctx.font = '900 7.2px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(boardTexts[bi], bx + boardW / 2, groundY - 6.8);
+            }
+
+            const stripeW = cw / 10;
+            for (let i = 0; i < 10; i++) {
+                ctx.fillStyle = i % 2 === 0 ? st.g1 : st.g2;
+                ctx.fillRect(i * stripeW, groundY, stripeW + 1, ch - groundY);
+            }
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.fillRect(0, groundY, cw, 3);
+
+            const goalH = ch * 0.28;
+            const goalY = groundY - goalH;
+            ctx.strokeStyle = st.post;
+            ctx.lineWidth = 7;
+            ctx.fillStyle = 'rgba(255,255,255,0.16)';
+            ctx.fillRect(0, goalY, 26, goalH);
+            ctx.beginPath(); ctx.moveTo(0, goalY); ctx.lineTo(26, goalY); ctx.lineTo(26, groundY); ctx.stroke();
+            ctx.fillRect(cw - 26, goalY, 26, goalH);
+            ctx.beginPath(); ctx.moveTo(cw, goalY); ctx.lineTo(cw - 26, goalY); ctx.lineTo(cw - 26, groundY); ctx.stroke();
+
+            if (coinSpawn) {
+                ctx.save();
+                ctx.translate(coinSpawn.x, coinSpawn.y + Math.sin(performance.now() * 0.008) * 6);
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2.5; ctx.stroke();
+                ctx.fillStyle = '#78350f'; ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('¢', 0, 1);
+                ctx.restore();
+            }
+
+            const pScale = Math.max(0.78, Math.min(1.05, ch / 620));
+            drawAthleticPlayer(ctx, pl.x, pl.y, pScale, pl.run, Math.abs(pl.vx) > 10, pl.facing, pl.kick, currentUser.equipped, false);
+            drawAthleticPlayer(ctx, bot.x, bot.y, pScale, bot.run, Math.abs(bot.vx) > 10, bot.facing, bot.kick, currentUser.equipped, true);
+
+            const bv = getItemVal('ball', currentUser.equipped.ball);
+            ctx.save();
+            ctx.translate(ball.x, ball.y);
+            ctx.rotate(ball.spin);
+            ctx.fillStyle = bv.base;
+            ctx.beginPath(); ctx.arc(0, 0, ball.r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = bv.acc; ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = bv.acc;
+            ctx.beginPath(); ctx.arc(0, 0, ball.r * 0.4, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+        }
+
+        let staticCrowdCanvas = null;
+        let staticCrowdKey = '';
+        function getStaticCrowdCanvas(width, standHeight, st) {
+            const w = Math.max(1, Math.ceil(width));
+            const h = Math.max(1, Math.ceil(standHeight + 14));
+            const key = `${w}x${h}_${st.sky1}_${st.post}`;
+            if (staticCrowdCanvas && staticCrowdKey === key) return staticCrowdCanvas;
+
+            const off = document.createElement('canvas');
+            off.width = w;
+            off.height = h;
+            const octx = off.getContext('2d');
+
+            const bowlGrad = octx.createLinearGradient(0, 0, 0, h);
+            bowlGrad.addColorStop(0, 'rgba(2, 6, 23, 0.9)');
+            bowlGrad.addColorStop(0.55, 'rgba(15, 23, 42, 0.82)');
+            bowlGrad.addColorStop(1, 'rgba(15, 23, 42, 0.95)');
+            octx.fillStyle = bowlGrad;
+            octx.fillRect(0, 0, w, h);
+
+            [w * 0.12, w * 0.5, w * 0.88].forEach(tx => {
+                octx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                octx.fillRect(tx - 24, 2, 48, 9);
+            });
+
+            const rows = 4;
+            const rowH = (h - 14) / rows;
+            const fanPalette = ['#cbd5e1', '#64748b', '#94a3b8', '#475569', '#e2e8f0', '#334155', st.post];
+            for (let r = 0; r < rows; r++) {
+                const ry = 14 + r * rowH + rowH * 0.62;
+                const spacing = 18 - r * 1.2;
+                const cols = Math.ceil(w / spacing) + 2;
+
+                octx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                octx.fillRect(0, 14 + r * rowH, w, 2);
+
+                for (let cIdx = -1; cIdx < cols; cIdx++) {
+                    const seed = r * 97 + cIdx * 31;
+                    const fx = cIdx * spacing + ((r % 2) * (spacing * 0.5));
+                    const shirt = fanPalette[Math.abs(seed) % fanPalette.length];
+                    const headColor = (seed % 3 === 0) ? '#e2c4a6' : (seed % 3 === 1) ? '#c69c72' : '#7c5334';
+
+                    octx.fillStyle = shirt;
+                    octx.beginPath();
+                    octx.ellipse(fx, ry + 5.5, 6.2, 4.4, 0, Math.PI, 0);
+                    octx.fill();
+
+                    octx.fillStyle = headColor;
+                    octx.beginPath();
+                    octx.arc(fx, ry - 1.2, 4.1, 0, Math.PI * 2);
+                    octx.fill();
+                }
+            }
+
+            staticCrowdCanvas = off;
+            staticCrowdKey = key;
+            return off;
+        }
+
+        function bindBtn(id, key) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const on = e => { e.preventDefault(); keys[key] = true; el.classList.add('active'); };
+            const off = e => { e.preventDefault(); keys[key] = false; el.classList.remove('active'); };
+            el.addEventListener('pointerdown', on);
+            el.addEventListener('pointerup', off);
+            el.addEventListener('pointercancel', off);
+            el.addEventListener('pointerleave', off);
+        }
+        bindBtn('ctrlLeft', 'left');
+        bindBtn('ctrlRight', 'right');
+        bindBtn('ctrlJump', 'jump');
+        bindBtn('ctrlKick', 'kick');
+
+        window.addEventListener('keydown', e => {
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+            if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.jump = true;
+            if (e.code === 'Space' || e.code === 'KeyJ' || e.code === 'KeyF') { e.preventDefault(); keys.kick = true; }
+        });
+        window.addEventListener('keyup', e => {
+            if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
+            if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+            if (e.code === 'ArrowUp' || e.code === 'KeyW') keys.jump = false;
+            if (e.code === 'Space' || e.code === 'KeyJ' || e.code === 'KeyF') keys.kick = false;
+        });
+
+        window.onload = () => {
+            try {
+                ensureAdminAccount();
+                updateSoundIcons();
+                setLanguage(currentLang);
+                const savedPhone = localStorage.getItem('ca_current_phone');
+                if (savedPhone) {
+                    const u = getUsers().find(x => x.phone === savedPhone);
+                    if (u) {
+                        currentUser = u;
+                        if (isAdminUser(currentUser)) openAdminScreen();
+                        else openHub();
+                    }
+                }
+            } catch (err) {
+                console.error('KoraClash boot error:', err);
+            }
+        };
+    </script>
 </body>
 </html>
